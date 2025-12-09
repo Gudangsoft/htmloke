@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<!-- 
+  HALAMAN BERANDA (index.html)
+  Halaman utama website sekolah yang menampilkan:
+  - Hero section dengan tagline sekolah
+  - Sambutan Kepala Sekolah
+  - Informasi singkat tentang keunggulan sekolah
+  - Berita/pengumuman terbaru
+-->
+<html lang="id">
+<head>
+  <!-- Meta tags untuk SEO dan responsive -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Website resmi MA Nusantara - Sekolah unggulan dengan pendidikan berkualitas">
+  <meta name="keywords" content="sekolah, MA, pendidikan, Nusantara">
+  
+  <title>Beranda - MA Nusantara</title>
+  
+  <!-- Link ke stylesheet eksternal -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  
+  <!-- HEADER & NAVIGATION -->
+  <!-- Header sticky yang tetap di atas saat scroll -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-content">
+        
+        <!-- Logo dan nama sekolah dengan gambar logo -->
+        <div class="logo" style="display: flex; align-items: center; gap: 1rem;">
+          <!-- Logo Sekolah - ganti dengan: <img src="images/logo-sekolah.png" alt="Logo MA Nusantara"> -->
+          <div style="width: 50px; height: 50px; background: white; border-radius: 8px; 
+                      display: flex; align-items: center; justify-content: center; font-size: 1.5rem; 
+                      box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            🎓
+          </div>
+          <div>
+            <h1 style="margin: 0;">MA Nusantara</h1>
+            <p style="margin: 0;">Madrasah Aliyah Unggulan</p>
+          </div>
+        </div>
+        
+        <!-- Menu navigasi utama -->
+        <nav class="main-nav">
+          <ul>
+            <!-- active class untuk menandai halaman aktif -->
+            <li><a href="index.html" class="active">Beranda</a></li>
+            <li><a href="tentang.html">Tentang</a></li>
+            <li><a href="program.html">Program</a></li>
+            <li><a href="galeri.html">Galeri</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+            <li><a href="tutorial.html">Tutorial</a></li>
+          </ul>
+        </nav>
+        
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <!-- Section utama dengan background image dan CTA buttons -->
+  <section class="hero" style="position: relative; overflow: hidden;">
+    
+    <!-- Background Image Sekolah -->
+    <!-- 
+      Ganti placeholder dengan foto gedung/suasana sekolah
+      Ukuran ideal: 1920x1080px atau 1920x800px
+      Format: JPG/PNG
+      Simpan di: images/gedung-sekolah.jpg
+    -->
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;">
+      <!-- Placeholder - uncomment <img> dan hapus div gradient ini -->
+      <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #8b5cf6 100%); 
+                  display: flex; align-items: center; justify-content: center; font-size: 8rem; opacity: 0.3;">
+        🏫
+      </div>
+      <!-- Uncomment untuk menggunakan gambar sebenarnya: -->
+      <!-- <img src="images/gedung-sekolah.jpg" alt="Gedung MA Nusantara" 
+           style="width: 100%; height: 100%; object-fit: cover;"> -->
+      
+      <!-- Overlay gradient untuk kontras teks -->
+      <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+                  background: linear-gradient(135deg, rgba(30, 64, 175, 0.85), rgba(139, 92, 246, 0.75));"></div>
+    </div>
+
+    <!-- Konten Hero (di atas background) -->
+    <div class="container" style="position: relative; z-index: 1;">
+      <h2>Selamat Datang di MA Nusantara</h2>
+      <p>Membentuk Generasi Cerdas, Berkarakter, dan Berprestasi</p>
+      
+      <!-- Call-to-action buttons -->
+      <div>
+        <a href="kontak.html" class="btn">Daftar Sekarang</a>
+        <a href="tentang.html" class="btn btn-outline">Pelajari Lebih Lanjut</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMBUTAN KEPALA SEKOLAH -->
+  <section class="section">
+    <div class="container">
+      <h2>Sambutan Kepala Sekolah</h2>
+      
+      <!-- Layout flex untuk foto dan teks sambutan -->
+      <div style="display: flex; gap: 2rem; align-items: center; max-width: 1000px; margin: 2rem auto; flex-wrap: wrap;">
+        
+        <!-- Foto Kepala Sekolah -->
+        <div style="flex: 0 0 200px;">
+          <div style="width: 200px; height: 200px; border-radius: 50%; overflow: hidden; 
+                      box-shadow: 0 8px 20px rgba(30, 64, 175, 0.2); border: 5px solid white;">
+            <!-- Placeholder foto - ganti dengan: <img src="images/kepala-sekolah.jpg" alt="Kepala Sekolah"> -->
+            <div style="width: 10%; height: 150%; background: linear-gradient(135deg, #1e40af, #3b82f6); 
+                        display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+              👨<img src="images/kepala-sekolah.png" alt="Kepala Sekolah">
+            </div>
+          </div>
+          <p style="text-align: center; margin-top: 1rem; font-weight: 600; color: #1e40af;">
+            Drs. Ahmad Hidayat, M.Pd.
+          </p>
+          <p style="text-align: center; font-size: 0.875rem; color: #6b7280;">
+            Kepala Sekolah
+          </p>
+        </div>
+
+        <!-- Teks Sambutan -->
+        <div style="flex: 1; min-width: 300px;">
+          <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+                      border-left: 4px solid #1e40af;">
+            <p style="font-size: 1.05rem; line-height: 1.8; color: #1f2937; text-align: justify; margin-bottom: 1rem;">
+              "Selamat datang di MA Nusantara. Kami berkomitmen untuk memberikan pendidikan 
+              berkualitas yang tidak hanya fokus pada prestasi akademik, tetapi juga pengembangan 
+              karakter dan keterampilan abad 21. Bersama kami, wujudkan masa depan gemilang putra-putri Anda."
+            </p>
+            <p style="font-style: italic; color: #6b7280; margin-top: 1.5rem; padding-top: 1rem; 
+                      border-top: 1px solid #e5e7eb;">
+              <strong style="color: #1e40af;">Drs. Ahmad Hidayat, M.Pd.</strong><br>
+              Kepala Sekolah MA Nusantara
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Informasi tambahan tentang kepala sekolah -->
+      <div style="max-width: 1000px; margin: 2rem auto;">
+        <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 10px; border: 1px solid #bfdbfe;">
+          <p style="color: #1e40af; font-weight: 600; margin-bottom: 0.5rem;">💼 Pengalaman Kepemimpinan:</p>
+          <p style="color: #374151; line-height: 1.6;">
+            Drs. Ahmad Hidayat, M.Pd. telah memimpin MA Nusantara sejak 2015 dengan dedikasi tinggi. 
+            Beliau memiliki pengalaman 25+ tahun di bidang pendidikan dan telah membawa sekolah meraih 
+            berbagai penghargaan tingkat nasional. Di bawah kepemimpinannya, MA Nusantara konsisten 
+            menghasilkan lulusan berkualitas yang diterima di PTN terkemuka.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- KEUNGGULAN SEKOLAH -->
+  <!-- Menggunakan grid layout untuk menampilkan card -->
+  <section class="section" style="background: white;">
+    <div class="container">
+      <h2>Keunggulan Kami</h2>
+      <p class="section-intro">
+        SMA Nusantara menawarkan berbagai keunggulan untuk mendukung kesuksesan siswa
+      </p>
+      
+      <!-- Grid 3 kolom otomatis responsif -->
+      <div class="grid">
+        
+        <!-- Card 1: Tenaga Pengajar -->
+        <div class="card">
+          <div class="card-icon">👨‍🏫</div>
+          <h3>Tenaga Pengajar Berkualitas</h3>
+          <p>
+            Guru-guru profesional dengan kualifikasi S1 dan S2 dari universitas terkemuka, 
+            berpengalaman dalam membimbing siswa meraih prestasi.
+          </p>
+        </div>
+
+        <!-- Card 2: Fasilitas -->
+        <div class="card">
+          <div class="card-icon">🏫</div>
+          <h3>Fasilitas Lengkap</h3>
+          <p>
+            Laboratorium IPA & Komputer, Perpustakaan digital, Lapangan olahraga, 
+            Aula serbaguna, dan ruang kelas ber-AC dengan teknologi smart board.
+          </p>
+        </div>
+
+        <!-- Card 3: Prestasi -->
+        <div class="card">
+          <div class="card-icon">🏆</div>
+          <h3>Prestasi Gemilang</h3>
+          <p>
+            Ratusan medali dalam kompetisi akademik dan non-akademik tingkat nasional 
+            dan internasional. Tingkat kelulusan 100% dengan mayoritas diterima di PTN favorit.
+          </p>
+        </div>
+
+        <!-- Card 4: Ekstrakurikuler -->
+        <div class="card">
+          <div class="card-icon">⚽</div>
+          <h3>Ekstrakurikuler Beragam</h3>
+          <p>
+            Lebih dari 20 pilihan ekstrakurikuler: Olahraga, Seni, Sains, Bahasa, 
+            Robotika, dan Kewirausahaan untuk mengembangkan bakat dan minat siswa.
+          </p>
+        </div>
+
+        <!-- Card 5: Kurikulum -->
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3>Kurikulum Merdeka</h3>
+          <p>
+            Menerapkan Kurikulum Merdeka dengan pendekatan pembelajaran berbasis proyek, 
+            critical thinking, dan kolaborasi untuk persiapan era digital.
+          </p>
+        </div>
+
+        <!-- Card 6: Karakter -->
+        <div class="card">
+          <div class="card-icon">💪</div>
+          <h3>Pendidikan Karakter</h3>
+          <p>
+            Program pembentukan karakter terintegrasi: kepemimpinan, kejujuran, 
+            tanggung jawab, dan kepedulian sosial melalui kegiatan rutin dan kemitraan.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BERITA & PENGUMUMAN -->
+  <section class="section">
+    <div class="container">
+      <h2>Berita & Pengumuman Terbaru</h2>
+      
+      <!-- Grid 2 kolom untuk berita -->
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));">
+        
+        <!-- Berita 1 -->
+        <div class="card">
+          <span class="badge">Prestasi</span>
+          <h3>Juara 1 Olimpiade Matematika Nasional</h3>
+          <p style="font-size: 0.875rem; color: #9ca3af; margin-bottom: 0.5rem;">
+            📅 5 Desember 2025
+          </p>
+          <p>
+            Selamat kepada Ananda Rizki Pratama (Kelas XI IPA 2) yang berhasil meraih 
+            medali emas pada Olimpiade Matematika Nasional 2025 di Jakarta.
+          </p>
+        </div>
+
+        <!-- Berita 2 -->
+        <div class="card">
+          <span class="badge" style="background: #f59e0b;">Pengumuman</span>
+          <h3>Pendaftaran Siswa Baru 2026/2027</h3>
+          <p style="font-size: 0.875rem; color: #9ca3af; margin-bottom: 0.5rem;">
+            📅 1 Desember 2025
+          </p>
+          <p>
+            Pendaftaran siswa baru tahun ajaran 2026/2027 telah dibuka. Informasi lengkap 
+            dan formulir pendaftaran tersedia di halaman Kontak.
+          </p>
+        </div>
+
+        <!-- Berita 3 -->
+        <div class="card">
+          <span class="badge" style="background: #8b5cf6;">Kegiatan</span>
+          <h3>Study Tour ke Jepang</h3>
+          <p style="font-size: 0.875rem; color: #9ca3af; margin-bottom: 0.5rem;">
+            📅 28 November 2025
+          </p>
+          <p>
+            30 siswa terpilih mengikuti program study tour ke Jepang untuk belajar 
+            teknologi, budaya, dan sistem pendidikan di negara Sakura.
+          </p>
+        </div>
+
+        <!-- Berita 4 -->
+        <div class="card">
+          <span class="badge" style="background: #ef4444;">Penting</span>
+          <h3>Libur Semester & Ujian Akhir</h3>
+          <p style="font-size: 0.875rem; color: #9ca3af; margin-bottom: 0.5rem;">
+            📅 20 November 2025
+          </p>
+          <p>
+            Ujian akhir semester gasal akan dilaksanakan 15-22 Desember 2025. 
+            Libur semester dimulai 23 Desember 2025 - 5 Januari 2026.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <!-- Footer dengan 3 kolom informasi -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        
+        <!-- Kolom 1: Tentang -->
+        <div class="footer-section">
+          <h3>Tentang MA Nusantara</h3>
+          <p style="color: #d1d5db; line-height: 1.6;">
+            Madrasah Aliyah unggulan yang mengintegrasikan nilai-nilai Islam dengan 
+            pendidikan modern berbasis teknologi. Membentuk generasi berakhlakul karimah, 
+            cerdas, berprestasi, dan siap menghadapi tantangan era digital global.
+          </p>
+        </div>
+
+        <!-- Kolom 2: Link Cepat -->
+        <div class="footer-section">
+          <h3>Link Cepat</h3>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tentang.html">Tentang Kami</a></li>
+            <li><a href="program.html">Program Sekolah</a></li>
+            <li><a href="galeri.html">Galeri Foto</a></li>
+            <li><a href="kontak.html">Hubungi Kami</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 3: Kontak -->
+        <div class="footer-section">
+          <h3>Hubungi Kami</h3>
+          <ul style="color: #d1d5db;">
+            <li>📍 Jl. Pendidikan No. 123, Jakarta</li>
+            <li>📞 (021) 1234-5678</li>
+            <li>📧 info@smanusantara.sch.id</li>
+            <li>🕐 Senin - Jumat: 07.00 - 16.00</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Copyright -->
+      <div class="footer-bottom">
+        <p>&copy; 2025 MA Nusantara. All rights reserved. | Designed with ❤️ for Nahdlatul Ulama</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT (opsional untuk interaksi) -->
+  <script>
+    // Script sederhana untuk menambahkan efek smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Console log untuk tracking
+    console.log('MA Nusantara Website - Beranda loaded successfully');
+  </script>
+
+</body>
+</html>

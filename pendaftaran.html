@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<!-- 
+  HALAMAN PENDAFTARAN SISWA BARU (pendaftaran.html)
+  Halaman khusus untuk formulir pendaftaran siswa baru MA Nusantara
+  Mencakup semua data yang dibutuhkan untuk pendaftaran Madrasah Aliyah
+-->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulir Pendaftaran Siswa Baru MA Nusantara - Tahun Ajaran 2026/2027">
+  
+  <title>Pendaftaran Siswa Baru - MA Nusantara</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <!-- Style tambahan khusus untuk form pendaftaran -->
+  <style>
+    /* Container form dengan max-width lebih besar */
+    .form-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Section header untuk memisahkan bagian form */
+    .form-section-header {
+      background: linear-gradient(135deg, #1e40af, #3b82f6);
+      color: white;
+      padding: 1rem 1.5rem;
+      margin: 2rem -2rem 1.5rem -2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    /* Styling untuk form row (2 kolom) */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* Responsive: stack vertikal di mobile */
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .form-container {
+        padding: 1.5rem 1rem;
+      }
+      .form-section-header {
+        margin-left: -1rem;
+        margin-right: -1rem;
+      }
+    }
+
+    /* Styling khusus untuk required indicator */
+    .required {
+      color: #ef4444;
+      font-weight: bold;
+    }
+
+    /* Info box untuk petunjuk */
+    .info-box {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      border-radius: 5px;
+    }
+
+    /* Checkbox dan radio button styling */
+    .checkbox-group, .radio-group {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .checkbox-group label, .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- HEADER & NAVIGATION -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-content">
+        <!-- Logo dengan Gambar -->
+        <div class="logo" style="display: flex; align-items: center; gap: 1rem;">
+          <!-- 
+            Logo Sekolah
+            Placeholder - ganti dengan gambar logo sebenarnya
+            Ukuran ideal: 50x50px atau 60x60px (PNG dengan background transparan)
+            Simpan di: images/logo-sekolah.png
+          -->
+          <div style="
+            width: 50px; 
+            height: 50px; 
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            🎓
+          </div>
+          <!-- Ganti placeholder di atas dengan: -->
+          <!-- <img src="images/logo-sekolah.png" alt="Logo MA Nusantara" 
+               style="width: 50px; height: 50px; object-fit: contain;"> -->
+          
+          <div>
+            <h1 style="margin: 0; font-size: 1.3rem;">MA Nusantara</h1>
+            <p style="margin: 0; font-size: 0.8rem; opacity: 0.9;">Madrasah Aliyah Unggulan</p>
+          </div>
+        </div>
+        <nav class="main-nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tentang.html">Tentang</a></li>
+            <li><a href="program.html">Program</a></li>
+            <li><a href="galeri.html">Galeri</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+            <li><a href="pendaftaran.html" class="active">Pendaftaran</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO dengan Background Image -->
+  <section class="hero" style="position: relative; padding: 4rem 0; min-height: 400px;">
+    <!-- 
+      Background Image Hero
+      Ganti placeholder dengan gambar sebenarnya di images/hero-pendaftaran.jpg
+      Ukuran ideal: 1920x600px atau 1920x800px
+      Bisa gunakan foto siswa belajar, gedung sekolah, atau kegiatan akademik
+    -->
+    <div style="
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #10b981 100%);
+      z-index: 1;
+      opacity: 0.9;">
+      <!-- Placeholder gradient - ganti dengan: -->
+      <!-- <img src="images/hero-pendaftaran.jpg" alt="Hero Pendaftaran" 
+           style="width: 100%; height: 100%; object-fit: cover;"> -->
+    </div>
+    
+    <!-- Overlay gelap untuk kontras teks -->
+    <div style="
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2;">
+    </div>
+    
+    <!-- Konten Hero -->
+    <div class="container" style="position: relative; z-index: 3; text-align: center; color: white;">
+      <h2 style="font-size: 2.5rem; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+        📝 Pendaftaran Siswa Baru
+      </h2>
+      <p style="font-size: 1.3rem; margin-bottom: 2rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+        Tahun Ajaran 2026/2027
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <div style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); padding: 1rem 2rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3);">
+          <div style="font-size: 2rem; font-weight: bold;">1 Des - 30 Jun</div>
+          <div style="font-size: 0.9rem; margin-top: 0.5rem;">Periode Pendaftaran</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); padding: 1rem 2rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3);">
+          <div style="font-size: 2rem; font-weight: bold;">Rp 300K</div>
+          <div style="font-size: 0.9rem; margin-top: 0.5rem;">Biaya Pendaftaran</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); padding: 1rem 2rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3);">
+          <div style="font-size: 2rem; font-weight: bold;">4 Peminatan</div>
+          <div style="font-size: 0.9rem; margin-top: 0.5rem;">IPA, IPS, Bahasa, Agama</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFORMASI PENDAFTARAN -->
+  <section class="section">
+    <div class="container">
+      
+      <!-- Info box dengan informasi penting -->
+      <div class="info-box">
+        <h3 style="margin-top: 0; color: #1e40af;">ℹ️ Informasi Pendaftaran</h3>
+        <ul style="margin: 0; padding-left: 1.5rem; line-height: 1.8;">
+          <li><strong>Periode Pendaftaran:</strong> 1 Desember 2025 - 30 Juni 2026</li>
+          <li><strong>Biaya Pendaftaran:</strong> Rp 300.000 (non-refundable)</li>
+          <li><strong>Tes Seleksi:</strong> Akademik & Baca Tulis Al-Qur'an (BTQ)</li>
+          <li><strong>Pengumuman:</strong> 3 hari setelah tes seleksi</li>
+          <li>Isi formulir dengan lengkap dan benar. Data yang tidak lengkap akan ditolak.</li>
+        </ul>
+      </div>
+
+      <!-- FORM PENDAFTARAN -->
+      <form class="form-container" onsubmit="handlePendaftaran(event)">
+        
+        <!-- ============================================ -->
+        <!-- SECTION 1: DATA PRIBADI CALON SISWA -->
+        <!-- ============================================ -->
+        <div class="form-section-header">
+          1️⃣ Data Pribadi Calon Siswa
+        </div>
+
+        <!-- Nama Lengkap -->
+        <div class="form-group">
+          <label for="nama_lengkap">
+            Nama Lengkap <span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="nama_lengkap" 
+            name="nama_lengkap" 
+            required 
+            placeholder="Nama lengkap sesuai akta kelahiran"
+            minlength="3">
+        </div>
+
+        <!-- Nama Panggilan -->
+        <div class="form-group">
+          <label for="nama_panggilan">Nama Panggilan</label>
+          <input 
+            type="text" 
+            id="nama_panggilan" 
+            name="nama_panggilan" 
+            placeholder="Nama yang biasa dipanggil">
+        </div>
+
+        <!-- Row: Tempat dan Tanggal Lahir -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tempat_lahir">
+              Tempat Lahir <span class="required">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="tempat_lahir" 
+              name="tempat_lahir" 
+              required 
+              placeholder="Kota tempat lahir">
+          </div>
+
+          <div class="form-group">
+            <label for="tanggal_lahir">
+              Tanggal Lahir <span class="required">*</span>
+            </label>
+            <input 
+              type="date" 
+              id="tanggal_lahir" 
+              name="tanggal_lahir" 
+              required>
+          </div>
+        </div>
+
+        <!-- Row: Jenis Kelamin dan Agama -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="jenis_kelamin">
+              Jenis Kelamin <span class="required">*</span>
+            </label>
+            <select id="jenis_kelamin" name="jenis_kelamin" required>
+              <option value="">-- Pilih --</option>
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="agama">
+              Agama <span class="required">*</span>
+            </label>
+            <select id="agama" name="agama" required>
+              <option value="">-- Pilih --</option>
+              <option value="Islam">Islam</option>
+              <option value="Kristen">Kristen</option>
+              <option value="Katolik">Katolik</option>
+              <option value="Hindu">Hindu</option>
+              <option value="Buddha">Buddha</option>
+              <option value="Konghucu">Konghucu</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row: NIK dan NISN -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nik">
+              NIK (Nomor Induk Kependudukan) <span class="required">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="nik" 
+              name="nik" 
+              required 
+              placeholder="16 digit NIK"
+              pattern="[0-9]{16}"
+              title="NIK harus 16 digit angka">
+          </div>
+
+          <div class="form-group">
+            <label for="nisn">NISN (Nomor Induk Siswa Nasional)</label>
+            <input 
+              type="text" 
+              id="nisn" 
+              name="nisn" 
+              placeholder="10 digit NISN"
+              pattern="[0-9]{10}"
+              title="NISN harus 10 digit angka">
+          </div>
+        </div>
+
+        <!-- Row: Anak ke- dan Jumlah Saudara -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="anak_ke">
+              Anak Ke- <span class="required">*</span>
+            </label>
+            <input 
+              type="number" 
+              id="anak_ke" 
+              name="anak_ke" 
+              required 
+              min="1"
+              placeholder="Contoh: 2">
+          </div>
+
+          <div class="form-group">
+            <label for="jumlah_saudara">
+              Jumlah Saudara Kandung <span class="required">*</span>
+            </label>
+            <input 
+              type="number" 
+              id="jumlah_saudara" 
+              name="jumlah_saudara" 
+              required 
+              min="0"
+              placeholder="Contoh: 3">
+          </div>
+        </div>
+
+        <!-- Alamat Lengkap -->
+        <div class="form-group">
+          <label for="alamat">
+            Alamat Lengkap Tempat Tinggal <span class="required">*</span>
+          </label>
+          <textarea 
+            id="alamat" 
+            name="alamat" 
+            required 
+            placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota/Kabupaten"
+            rows="3"></textarea>
+        </div>
+
+        <!-- Row: Kode Pos dan Jarak ke Sekolah -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kode_pos">Kode Pos</label>
+            <input 
+              type="text" 
+              id="kode_pos" 
+              name="kode_pos" 
+              placeholder="12345"
+              pattern="[0-9]{5}"
+              title="Kode pos 5 digit">
+          </div>
+
+          <div class="form-group">
+            <label for="jarak">Jarak Rumah ke Sekolah (KM)</label>
+            <input 
+              type="number" 
+              id="jarak" 
+              name="jarak" 
+              placeholder="Contoh: 5"
+              min="0"
+              step="0.1">
+          </div>
+        </div>
+
+        <!-- Row: No HP dan Email -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="no_hp_siswa">
+              No. HP/WhatsApp Siswa <span class="required">*</span>
+            </label>
+            <input 
+              type="tel" 
+              id="no_hp_siswa" 
+              name="no_hp_siswa" 
+              required 
+              placeholder="08123456789"
+              pattern="[0-9]{10,13}"
+              title="Nomor HP 10-13 digit">
+          </div>
+
+          <div class="form-group">
+            <label for="email_siswa">Email Siswa</label>
+            <input 
+              type="email" 
+              id="email_siswa" 
+              name="email_siswa" 
+              placeholder="siswa@example.com">
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- SECTION 2: DATA PENDIDIKAN SEBELUMNYA -->
+        <!-- ============================================ -->
+        <div class="form-section-header">
+          2️⃣ Data Pendidikan Sebelumnya (SMP/MTs)
+        </div>
+
+        <!-- Asal Sekolah -->
+        <div class="form-group">
+          <label for="asal_sekolah">
+            Nama Sekolah Asal (SMP/MTs) <span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="asal_sekolah" 
+            name="asal_sekolah" 
+            required 
+            placeholder="Contoh: SMP Negeri 1 Jakarta">
+        </div>
+
+        <!-- Row: Tahun Lulus dan Nomor Ijazah -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tahun_lulus">
+              Tahun Lulus <span class="required">*</span>
+            </label>
+            <input 
+              type="number" 
+              id="tahun_lulus" 
+              name="tahun_lulus" 
+              required 
+              min="2020" 
+              max="2026"
+              placeholder="2025">
+          </div>
+
+          <div class="form-group">
+            <label for="no_ijazah">Nomor Ijazah/SKHUN</label>
+            <input 
+              type="text" 
+              id="no_ijazah" 
+              name="no_ijazah" 
+              placeholder="Nomor ijazah SMP/MTs">
+          </div>
+        </div>
+
+        <!-- Row: Nilai UN/Rata-rata Rapor -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nilai_un">
+              Nilai Rata-rata Ujian <span class="required">*</span>
+            </label>
+            <input 
+              type="number" 
+              id="nilai_un" 
+              name="nilai_un" 
+              required 
+              min="0" 
+              max="100"
+              step="0.01"
+              placeholder="85.50">
+          </div>
+
+          <div class="form-group">
+            <label for="nilai_rapor">Nilai Rata-rata Rapor (Kelas 7-9)</label>
+            <input 
+              type="number" 
+              id="nilai_rapor" 
+              name="nilai_rapor" 
+              min="0" 
+              max="100"
+              step="0.01"
+              placeholder="88.75">
+          </div>
+        </div>
+
+        <!-- Kemampuan Membaca Al-Qur'an -->
+        <div class="form-group">
+          <label>
+            Kemampuan Membaca Al-Qur'an <span class="required">*</span>
+          </label>
+          <div class="radio-group">
+            <label>
+              <input type="radio" name="kemampuan_quran" value="Lancar" required>
+              Lancar (Tartil)
+            </label>
+            <label>
+              <input type="radio" name="kemampuan_quran" value="Cukup Lancar" required>
+              Cukup Lancar
+            </label>
+            <label>
+              <input type="radio" name="kemampuan_quran" value="Terbata-bata" required>
+              Terbata-bata
+            </label>
+            <label>
+              <input type="radio" name="kemampuan_quran" value="Belum Lancar" required>
+              Belum Lancar
+            </label>
+          </div>
+        </div>
+
+        <!-- Hafalan Al-Qur'an -->
+        <div class="form-group">
+          <label for="hafalan_quran">Hafalan Al-Qur'an (Juz/Surat)</label>
+          <input 
+            type="text" 
+            id="hafalan_quran" 
+            name="hafalan_quran" 
+            placeholder="Contoh: Juz 30, atau Juz 29-30, atau Juz 1-5">
+        </div>
+
+        <!-- ============================================ -->
+        <!-- SECTION 3: PILIHAN PEMINATAN -->
+        <!-- ============================================ -->
+        <div class="form-section-header">
+          3️⃣ Pilihan Peminatan
+        </div>
+
+        <div class="form-group">
+          <label for="peminatan">
+            Peminatan/Jurusan yang Dipilih <span class="required">*</span>
+          </label>
+          <select id="peminatan" name="peminatan" required>
+            <option value="">-- Pilih Peminatan --</option>
+            <option value="IPA">IPA (Ilmu Pengetahuan Alam)</option>
+            <option value="IPS">IPS (Ilmu Pengetahuan Sosial)</option>
+            <option value="Bahasa">Bahasa & Budaya</option>
+            <option value="Agama">Ilmu-Ilmu Keagamaan</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="alasan_peminatan">Alasan Memilih Peminatan Tersebut</label>
+          <textarea 
+            id="alasan_peminatan" 
+            name="alasan_peminatan" 
+            placeholder="Jelaskan alasan dan minat Anda terhadap peminatan yang dipilih"
+            rows="3"></textarea>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- SECTION 4: DATA ORANG TUA/WALI -->
+        <!-- ============================================ -->
+        <div class="form-section-header">
+          4️⃣ Data Orang Tua/Wali
+        </div>
+
+        <!-- ===== DATA AYAH ===== -->
+        <h4 style="color: #1e40af; margin-bottom: 1rem;">👨 Data Ayah</h4>
+
+        <div class="form-group">
+          <label for="nama_ayah">
+            Nama Lengkap Ayah <span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="nama_ayah" 
+            name="nama_ayah" 
+            required 
+            placeholder="Nama lengkap ayah kandung">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nik_ayah">NIK Ayah</label>
+            <input 
+              type="text" 
+              id="nik_ayah" 
+              name="nik_ayah" 
+              placeholder="16 digit NIK"
+              pattern="[0-9]{16}">
+          </div>
+
+          <div class="form-group">
+            <label for="pendidikan_ayah">
+              Pendidikan Terakhir Ayah <span class="required">*</span>
+            </label>
+            <select id="pendidikan_ayah" name="pendidikan_ayah" required>
+              <option value="">-- Pilih --</option>
+              <option value="SD/MI">SD/MI</option>
+              <option value="SMP/MTs">SMP/MTs</option>
+              <option value="SMA/MA">SMA/MA</option>
+              <option value="D3">D3</option>
+              <option value="S1">S1</option>
+              <option value="S2">S2</option>
+              <option value="S3">S3</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pekerjaan_ayah">
+              Pekerjaan Ayah <span class="required">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="pekerjaan_ayah" 
+              name="pekerjaan_ayah" 
+              required 
+              placeholder="Contoh: PNS, Wiraswasta, dll">
+          </div>
+
+          <div class="form-group">
+            <label for="penghasilan_ayah">
+              Penghasilan Ayah/Bulan <span class="required">*</span>
+            </label>
+            <select id="penghasilan_ayah" name="penghasilan_ayah" required>
+              <option value="">-- Pilih --</option>
+              <option value="< 2 juta">< Rp 2.000.000</option>
+              <option value="2-5 juta">Rp 2.000.000 - 5.000.000</option>
+              <option value="5-10 juta">Rp 5.000.000 - 10.000.000</option>
+              <option value="> 10 juta">> Rp 10.000.000</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="no_hp_ayah">
+            No. HP/WhatsApp Ayah <span class="required">*</span>
+          </label>
+          <input 
+            type="tel" 
+            id="no_hp_ayah" 
+            name="no_hp_ayah" 
+            required 
+            placeholder="08123456789"
+            pattern="[0-9]{10,13}">
+        </div>
+
+        <!-- ===== DATA IBU ===== -->
+        <h4 style="color: #1e40af; margin: 2rem 0 1rem 0;">👩 Data Ibu</h4>
+
+        <div class="form-group">
+          <label for="nama_ibu">
+            Nama Lengkap Ibu <span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="nama_ibu" 
+            name="nama_ibu" 
+            required 
+            placeholder="Nama lengkap ibu kandung">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nik_ibu">NIK Ibu</label>
+            <input 
+              type="text" 
+              id="nik_ibu" 
+              name="nik_ibu" 
+              placeholder="16 digit NIK"
+              pattern="[0-9]{16}">
+          </div>
+
+          <div class="form-group">
+            <label for="pendidikan_ibu">
+              Pendidikan Terakhir Ibu <span class="required">*</span>
+            </label>
+            <select id="pendidikan_ibu" name="pendidikan_ibu" required>
+              <option value="">-- Pilih --</option>
+              <option value="SD/MI">SD/MI</option>
+              <option value="SMP/MTs">SMP/MTs</option>
+              <option value="SMA/MA">SMA/MA</option>
+              <option value="D3">D3</option>
+              <option value="S1">S1</option>
+              <option value="S2">S2</option>
+              <option value="S3">S3</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pekerjaan_ibu">
+              Pekerjaan Ibu <span class="required">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="pekerjaan_ibu" 
+              name="pekerjaan_ibu" 
+              required 
+              placeholder="Contoh: IRT, PNS, Wiraswasta, dll">
+          </div>
+
+          <div class="form-group">
+            <label for="penghasilan_ibu">Penghasilan Ibu/Bulan</label>
+            <select id="penghasilan_ibu" name="penghasilan_ibu">
+              <option value="">-- Pilih --</option>
+              <option value="Tidak Bekerja">Tidak Bekerja</option>
+              <option value="< 2 juta">< Rp 2.000.000</option>
+              <option value="2-5 juta">Rp 2.000.000 - 5.000.000</option>
+              <option value="5-10 juta">Rp 5.000.000 - 10.000.000</option>
+              <option value="> 10 juta">> Rp 10.000.000</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="no_hp_ibu">
+            No. HP/WhatsApp Ibu <span class="required">*</span>
+          </label>
+          <input 
+            type="tel" 
+            id="no_hp_ibu" 
+            name="no_hp_ibu" 
+            required 
+            placeholder="08123456789"
+            pattern="[0-9]{10,13}">
+        </div>
+
+        <!-- ===== DATA WALI (OPSIONAL) ===== -->
+        <h4 style="color: #1e40af; margin: 2rem 0 1rem 0;">
+          👤 Data Wali (Opsional - Jika berbeda dengan orang tua)
+        </h4>
+
+        <div class="form-group">
+          <label for="nama_wali">Nama Lengkap Wali</label>
+          <input 
+            type="text" 
+            id="nama_wali" 
+            name="nama_wali" 
+            placeholder="Kosongkan jika tidak ada">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hubungan_wali">Hubungan dengan Siswa</label>
+            <select id="hubungan_wali" name="hubungan_wali">
+              <option value="">-- Pilih --</option>
+              <option value="Kakek">Kakek</option>
+              <option value="Nenek">Nenek</option>
+              <option value="Paman">Paman</option>
+              <option value="Bibi">Bibi</option>
+              <option value="Kakak">Kakak</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="no_hp_wali">No. HP/WhatsApp Wali</label>
+            <input 
+              type="tel" 
+              id="no_hp_wali" 
+              name="no_hp_wali" 
+              placeholder="08123456789"
+              pattern="[0-9]{10,13}">
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- SECTION 5: INFORMASI TAMBAHAN -->
+        <!-- ============================================ -->
+        <div class="form-section-header">
+          5️⃣ Informasi Tambahan
+        </div>
+
+        <!-- Prestasi/Penghargaan -->
+        <div class="form-group">
+          <label for="prestasi">Prestasi/Penghargaan yang Pernah Diraih</label>
+          <textarea 
+            id="prestasi" 
+            name="prestasi" 
+            placeholder="Sebutkan prestasi akademik/non-akademik (juara olimpiade, lomba, dll)"
+            rows="3"></textarea>
+        </div>
+
+        <!-- Organisasi/Ekstrakurikuler -->
+        <div class="form-group">
+          <label for="organisasi">Organisasi/Ekstrakurikuler di SMP/MTs</label>
+          <textarea 
+            id="organisasi" 
+            name="organisasi" 
+            placeholder="OSIS, Pramuka, PMR, Paskibra, dll"
+            rows="2"></textarea>
+        </div>
+
+        <!-- Hobi/Minat -->
+        <div class="form-group">
+          <label for="hobi">Hobi & Minat</label>
+          <input 
+            type="text" 
+            id="hobi" 
+            name="hobi" 
+            placeholder="Contoh: Membaca, Olahraga, Musik, dll">
+        </div>
+
+        <!-- Cita-cita -->
+        <div class="form-group">
+          <label for="cita_cita">Cita-cita</label>
+          <input 
+            type="text" 
+            id="cita_cita" 
+            name="cita_cita" 
+            placeholder="Contoh: Dokter, Guru, Insinyur, dll">
+        </div>
+
+        <!-- Sumber Informasi -->
+        <div class="form-group">
+          <label for="sumber_info">
+            Dari Mana Anda Mengetahui MA Nusantara? <span class="required">*</span>
+          </label>
+          <select id="sumber_info" name="sumber_info" required>
+            <option value="">-- Pilih --</option>
+            <option value="Website">Website Sekolah</option>
+            <option value="Media Sosial">Media Sosial (Instagram/Facebook)</option>
+            <option value="Brosur">Brosur/Spanduk</option>
+            <option value="Teman/Keluarga">Rekomendasi Teman/Keluarga</option>
+            <option value="Alumni">Alumni</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+
+        <!-- Alasan Memilih MA Nusantara -->
+        <div class="form-group">
+          <label for="alasan_memilih">
+            Alasan Memilih MA Nusantara <span class="required">*</span>
+          </label>
+          <textarea 
+            id="alasan_memilih" 
+            name="alasan_memilih" 
+            required 
+            placeholder="Jelaskan mengapa Anda ingin bersekolah di MA Nusantara"
+            rows="3"></textarea>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- SECTION 6: PERNYATAAN & SUBMIT -->
+        <!-- ============================================ -->
+        <div class="form-section-header">
+          6️⃣ Pernyataan
+        </div>
+
+        <!-- Checkbox Persetujuan -->
+        <div class="form-group">
+          <div class="checkbox-group">
+            <label style="display: flex; align-items: start; gap: 0.5rem;">
+              <input type="checkbox" name="persetujuan" required style="margin-top: 0.25rem;">
+              <span>
+                Saya menyatakan bahwa data yang saya isi adalah benar dan dapat 
+                dipertanggungjawabkan. Apabila dikemudian hari ditemukan pemalsuan data, 
+                saya bersedia menerima konsekuensi pembatalan pendaftaran. 
+                <span class="required">*</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="checkbox-group">
+            <label style="display: flex; align-items: start; gap: 0.5rem;">
+              <input type="checkbox" name="kesediaan" required style="margin-top: 0.25rem;">
+              <span>
+                Saya bersedia mengikuti seluruh proses seleksi dan mematuhi peraturan 
+                yang berlaku di MA Nusantara. <span class="required">*</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Button Submit -->
+        <button type="submit" class="btn" style="width: 100%; padding: 1rem; font-size: 1.1rem; margin-top: 2rem;">
+          📤 Kirim Formulir Pendaftaran
+        </button>
+
+        <p style="text-align: center; color: #6b7280; margin-top: 1rem; font-size: 0.9rem;">
+          Setelah mengirim formulir, Anda akan dihubungi oleh panitia dalam 2x24 jam 
+          untuk konfirmasi jadwal tes seleksi.
+        </p>
+
+      </form>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Tentang MA Nusantara</h3>
+          <p style="color: #d1d5db; line-height: 1.6;">
+            Madrasah Aliyah unggulan yang mengintegrasikan nilai-nilai Islam dengan 
+            pendidikan modern berbasis teknologi. Membentuk generasi berakhlakul karimah, 
+            cerdas, berprestasi, dan siap menghadapi tantangan era digital global.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Link Cepat</h3>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tentang.html">Tentang Kami</a></li>
+            <li><a href="program.html">Program Sekolah</a></li>
+            <li><a href="galeri.html">Galeri Foto</a></li>
+            <li><a href="kontak.html">Hubungi Kami</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Hubungi Kami</h3>
+          <ul style="color: #d1d5db;">
+            <li>📍 Jl. Pendidikan No. 123, Jakarta</li>
+            <li>📞 (021) 1234-5678</li>
+            <li>📧 info@manusantara.sch.id</li>
+            <li>🕐 Senin - Jumat: 07.00 - 16.00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 MA Nusantara. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT untuk handling form -->
+  <script>
+    /**
+     * Fungsi untuk menangani submit formulir pendaftaran
+     * Mengumpulkan semua data form dan menampilkan ringkasan
+     * Dalam implementasi nyata, kirim data ke server/backend
+     * 
+     * @param {Event} event - Event dari form submit
+     */
+    function handlePendaftaran(event) {
+      // Prevent default form submission (agar tidak reload halaman)
+      event.preventDefault();
+      
+      // Ambil semua data dari form
+      const formData = new FormData(event.target);
+      const data = {};
+      
+      // Convert FormData ke object JavaScript
+      formData.forEach((value, key) => {
+        data[key] = value;
+      });
+      
+      // Log data untuk debugging (hapus di production)
+      console.log('Data Pendaftaran:', data);
+      
+      // Validasi data penting
+      if (!data.nama_lengkap || !data.no_hp_siswa || !data.nama_ayah || !data.nama_ibu) {
+        alert('⚠️ Mohon lengkapi semua field yang wajib diisi (bertanda *)');
+        return;
+      }
+      
+      // Tampilkan ringkasan pendaftaran
+      const ringkasan = `
+✅ FORMULIR PENDAFTARAN BERHASIL DIKIRIM!
+
+📋 Ringkasan Data:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Nama: ${data.nama_lengkap}
+TTL: ${data.tempat_lahir}, ${data.tanggal_lahir}
+Asal Sekolah: ${data.asal_sekolah}
+Peminatan: ${data.peminatan}
+
+Orang Tua:
+• Ayah: ${data.nama_ayah} (${data.no_hp_ayah})
+• Ibu: ${data.nama_ibu} (${data.no_hp_ibu})
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 LANGKAH SELANJUTNYA:
+1. Panitia akan menghubungi Anda dalam 2x24 jam
+2. Konfirmasi pembayaran biaya pendaftaran
+3. Jadwal tes seleksi akan diinformasikan
+4. Siapkan dokumen: Ijazah, Rapor, KK, Akta
+
+Terima kasih telah mendaftar di MA Nusantara!
+
+(Ini adalah demo - data tidak tersimpan di server)
+      `;
+      
+      alert(ringkasan);
+      
+      // Scroll ke atas
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      // Reset form setelah submit (opsional)
+      // event.target.reset();
+      
+      // Dalam implementasi nyata, gunakan AJAX/Fetch untuk kirim ke server:
+      /*
+      fetch('/api/pendaftaran', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+      })
+      .then(response => response.json())
+      .then(result => {
+        if (result.success) {
+          alert('Pendaftaran berhasil! No. Pendaftaran: ' + result.noPendaftaran);
+          window.location.href = 'konfirmasi.html?id=' + result.noPendaftaran;
+        } else {
+          alert('Terjadi kesalahan: ' + result.message);
+        }
+      })
+      .catch(error => {
+        alert('Error: ' + error.message);
+        console.error('Error:', error);
+      });
+      */
+    }
+
+    // Validasi nomor telepon saat input (hanya angka)
+    document.querySelectorAll('input[type="tel"]').forEach(input => {
+      input.addEventListener('input', function(e) {
+        // Hanya izinkan angka
+        this.value = this.value.replace(/[^0-9]/g, '');
+      });
+    });
+
+    // Validasi NIK (hanya angka)
+    document.querySelectorAll('#nik, #nik_ayah, #nik_ibu').forEach(input => {
+      input.addEventListener('input', function(e) {
+        this.value = this.value.replace(/[^0-9]/g, '');
+        if (this.value.length > 16) {
+          this.value = this.value.slice(0, 16);
+        }
+      });
+    });
+
+    // Validasi NISN (hanya angka, max 10 digit)
+    document.getElementById('nisn').addEventListener('input', function(e) {
+      this.value = this.value.replace(/[^0-9]/g, '');
+      if (this.value.length > 10) {
+        this.value = this.value.slice(0, 10);
+      }
+    });
+
+    // Auto-capitalize nama
+    document.querySelectorAll('#nama_lengkap, #nama_ayah, #nama_ibu, #nama_wali').forEach(input => {
+      input.addEventListener('blur', function() {
+        // Capitalize setiap kata
+        this.value = this.value
+          .toLowerCase()
+          .split(' ')
+          .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(' ');
+      });
+    });
+
+    // Log untuk tracking
+    console.log('Halaman Pendaftaran - MA Nusantara loaded');
+    console.log('Form validation ready');
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<!-- 
+  HALAMAN PROGRAM (program.html)
+  Halaman ini menampilkan:
+  - Program akademik (jurusan/peminatan)
+  - Ekstrakurikuler
+  - Program unggulan khusus
+  - Jadwal kegiatan
+-->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Program akademik dan ekstrakurikuler MA Nusantara">
+  
+  <title>Program Sekolah - MA Nusantara</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  
+  <!-- HEADER & NAVIGATION -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <h1>🎓 MA Nusantara</h1>
+          <p>Madrasah Aliyah Unggulan</p>
+        </div>
+        <nav class="main-nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tentang.html">Tentang</a></li>
+            <li><a href="program.html" class="active">Program</a></li>
+            <li><a href="galeri.html">Galeri</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+            <li><a href="tutorial.html">Tutorial</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="hero" style="padding: 2rem 0;">
+    <div class="container">
+      <h2>Program Sekolah</h2>
+      <p>Beragam Program untuk Mengembangkan Potensi Siswa</p>
+    </div>
+  </section>
+
+  <!-- PROGRAM AKADEMIK -->
+  <section class="section">
+    <div class="container">
+      <h2>📖 Program Akademik</h2>
+      <p class="section-intro">
+        MA Nusantara menerapkan Kurikulum Merdeka dengan tiga peminatan utama
+      </p>
+
+      <!-- Grid untuk 3 peminatan -->
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+        
+        <!-- Peminatan IPA -->
+        <div class="card">
+          <div class="card-icon">🔬</div>
+          <h3>IPA (Ilmu Pengetahuan Alam)</h3>
+          <p style="margin-bottom: 1rem;">
+            Fokus pada sains dan teknologi untuk persiapan kuliah di bidang kedokteran, 
+            teknik, farmasi, dan ilmu eksakta lainnya.
+          </p>
+          <h4 style="color: #1e40af; font-size: 1rem; margin-bottom: 0.5rem;">Mata Pelajaran Khusus:</h4>
+          <ul style="padding-left: 1.5rem; color: #6b7280;">
+            <li>Matematika Lanjut</li>
+            <li>Fisika</li>
+            <li>Kimia</li>
+            <li>Biologi</li>
+            <li>Praktikum Laboratorium</li>
+          </ul>
+        </div>
+
+        <!-- Peminatan IPS -->
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <h3>IPS (Ilmu Pengetahuan Sosial)</h3>
+          <p style="margin-bottom: 1rem;">
+            Mempelajari ilmu sosial, ekonomi, dan humaniora untuk persiapan kuliah 
+            di bidang ekonomi, hukum, komunikasi, dan politik.
+          </p>
+          <h4 style="color: #1e40af; font-size: 1rem; margin-bottom: 0.5rem;">Mata Pelajaran Khusus:</h4>
+          <ul style="padding-left: 1.5rem; color: #6b7280;">
+            <li>Ekonomi & Akuntansi</li>
+            <li>Sosiologi</li>
+            <li>Geografi</li>
+            <li>Sejarah</li>
+            <li>Kewirausahaan</li>
+          </ul>
+        </div>
+
+        <!-- Peminatan Bahasa -->
+        <div class="card">
+          <div class="card-icon">🌍</div>
+          <h3>Bahasa & Budaya</h3>
+          <p style="margin-bottom: 1rem;">
+            Mendalami bahasa asing dan sastra untuk persiapan kuliah di bidang 
+            bahasa, sastra, pendidikan, dan hubungan internasional.
+          </p>
+          <h4 style="color: #1e40af; font-size: 1rem; margin-bottom: 0.5rem;">Mata Pelajaran Khusus:</h4>
+          <ul style="padding-left: 1.5rem; color: #6b7280;">
+            <li>Bahasa Inggris Lanjut</li>
+            <li>Bahasa Mandarin/Jepang</li>
+            <li>Sastra Indonesia</li>
+            <li>Antropologi</li>
+            <li>Studi Budaya</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Info tambahan tentang kurikulum -->
+      <div class="card mt-2" style="max-width: 900px; margin-left: auto; margin-right: auto;">
+        <h3>🎯 Keunggulan Kurikulum Merdeka</h3>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+          <div>
+            <strong>Pembelajaran Berbasis Proyek</strong>
+            <p style="font-size: 0.9rem; color: #6b7280; margin-top: 0.25rem;">
+              Siswa belajar melalui proyek nyata yang relevan dengan kehidupan
+            </p>
+          </div>
+          <div>
+            <strong>Pilihan Mata Pelajaran</strong>
+            <p style="font-size: 0.9rem; color: #6b7280; margin-top: 0.25rem;">
+              Siswa dapat memilih mata pelajaran sesuai minat dan bakat
+            </p>
+          </div>
+          <div>
+            <strong>Asesmen Holistik</strong>
+            <p style="font-size: 0.9rem; color: #6b7280; margin-top: 0.25rem;">
+              Penilaian tidak hanya ujian, tapi juga portofolio dan performa
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EKSTRAKURIKULER -->
+  <section class="section" style="background: white;">
+    <div class="container">
+      <h2>⚡ Ekstrakurikuler</h2>
+      <p class="section-intro">
+        Lebih dari 20 pilihan ekstrakurikuler untuk mengembangkan bakat dan minat siswa
+      </p>
+
+      <!-- Grid ekstrakurikuler berdasarkan kategori -->
+      <div style="margin-top: 2rem;">
+        
+        <!-- Kategori Olahraga -->
+        <div class="card mb-2">
+          <h3 style="color: #1e40af; margin-bottom: 1rem;">🏃 Olahraga</h3>
+          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+            <div>
+              <strong>Sepak Bola</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Senin & Rabu, 15.30</p>
+            </div>
+            <div>
+              <strong>Basket</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Selasa & Kamis, 15.30</p>
+            </div>
+            <div>
+              <strong>Voli</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Rabu & Jumat, 15.30</p>
+            </div>
+            <div>
+              <strong>Bulu Tangkis</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Selasa & Kamis, 15.30</p>
+            </div>
+            <div>
+              <strong>Renang</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Sabtu, 08.00</p>
+            </div>
+            <div>
+              <strong>Taekwondo</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Senin & Rabu, 15.30</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kategori Seni & Budaya -->
+        <div class="card mb-2">
+          <h3 style="color: #1e40af; margin-bottom: 1rem;">🎨 Seni & Budaya</h3>
+          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+            <div>
+              <strong>Paduan Suara</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Kamis, 15.30</p>
+            </div>
+            <div>
+              <strong>Band</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Rabu & Jumat, 15.30</p>
+            </div>
+            <div>
+              <strong>Tari Tradisional</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Selasa, 15.30</p>
+            </div>
+            <div>
+              <strong>Teater</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Kamis, 15.30</p>
+            </div>
+            <div>
+              <strong>Seni Rupa</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Rabu, 15.30</p>
+            </div>
+            <div>
+              <strong>Fotografi</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Jumat, 15.30</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kategori Sains & Teknologi -->
+        <div class="card mb-2">
+          <h3 style="color: #1e40af; margin-bottom: 1rem;">🤖 Sains & Teknologi</h3>
+          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+            <div>
+              <strong>Robotika</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Selasa & Kamis, 15.30</p>
+            </div>
+            <div>
+              <strong>Coding & Programming</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Rabu & Jumat, 15.30</p>
+            </div>
+            <div>
+              <strong>Klub Sains</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Kamis, 15.30</p>
+            </div>
+            <div>
+              <strong>Astronomi</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Jumat, 15.30</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kategori Bahasa & Lainnya -->
+        <div class="card">
+          <h3 style="color: #1e40af; margin-bottom: 1rem;">📚 Bahasa & Lainnya</h3>
+          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+            <div>
+              <strong>English Club</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Selasa & Kamis, 15.30</p>
+            </div>
+            <div>
+              <strong>Jurnalistik</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Rabu, 15.30</p>
+            </div>
+            <div>
+              <strong>PMR</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Jumat, 15.30</p>
+            </div>
+            <div>
+              <strong>Pramuka</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Sabtu, 08.00</p>
+            </div>
+            <div>
+              <strong>OSIS</strong>
+              <p style="font-size: 0.85rem; color: #6b7280;">Sesuai jadwal</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAM UNGGULAN -->
+  <section class="section">
+    <div class="container">
+      <h2>⭐ Program Unggulan</h2>
+      <p class="section-intro">
+        Program khusus yang menjadi kebanggaan SMA Nusantara
+      </p>
+
+      <div class="grid">
+        
+        <!-- Program 1: Kelas Olimpiade -->
+        <div class="card">
+          <span class="badge">Premium</span>
+          <h3 style="margin-top: 0.5rem;">🏆 Kelas Olimpiade</h3>
+          <p>
+            Program pembinaan intensif untuk siswa berbakat yang ingin berkompetisi 
+            di Olimpiade Sains Nasional (OSN) dan internasional. Dibimbing oleh 
+            guru bersertifikat internasional.
+          </p>
+          <ul style="padding-left: 1.5rem; color: #6b7280; font-size: 0.9rem; margin-top: 1rem;">
+            <li>Pertemuan 3x seminggu</li>
+            <li>Materi beyond kurikulum</li>
+            <li>Try out & simulasi</li>
+            <li>Beasiswa untuk juara</li>
+          </ul>
+        </div>
+
+        <!-- Program 2: Bilingual Class -->
+        <div class="card">
+          <span class="badge" style="background: #8b5cf6;">International</span>
+          <h3 style="margin-top: 0.5rem;">🌏 Bilingual Class</h3>
+          <p>
+            Kelas dengan pengajaran bilingual (Indonesia-Inggris) untuk mata 
+            pelajaran tertentu. Persiapan optimal untuk kuliah di luar negeri 
+            dan sertifikasi internasional.
+          </p>
+          <ul style="padding-left: 1.5rem; color: #6b7280; font-size: 0.9rem; margin-top: 1rem;">
+            <li>Native speaker teacher</li>
+            <li>TOEFL/IELTS preparation</li>
+            <li>Cambridge curriculum</li>
+            <li>Student exchange program</li>
+          </ul>
+        </div>
+
+        <!-- Program 3: Entrepreneurship -->
+        <div class="card">
+          <span class="badge" style="background: #f59e0b;">Business</span>
+          <h3 style="margin-top: 0.5rem;">💼 Entrepreneurship Program</h3>
+          <p>
+            Mengembangkan jiwa kewirausahaan siswa melalui teori dan praktik 
+            bisnis nyata. Siswa membuat dan menjalankan usaha sendiri dengan 
+            bimbingan mentor profesional.
+          </p>
+          <ul style="padding-left: 1.5rem; color: #6b7280; font-size: 0.9rem; margin-top: 1rem;">
+            <li>Business plan workshop</li>
+            <li>Modal usaha dari sekolah</li>
+            <li>Mentoring by entrepreneur</li>
+            <li>Business competition</li>
+          </ul>
+        </div>
+
+        <!-- Program 4: Leadership Camp -->
+        <div class="card">
+          <span class="badge" style="background: #ef4444;">Character</span>
+          <h3 style="margin-top: 0.5rem;">🎯 Leadership Camp</h3>
+          <p>
+            Program pelatihan kepemimpinan dan karakter melalui outbound, 
+            character building, dan public speaking. Diadakan setiap semester 
+            untuk seluruh siswa.
+          </p>
+          <ul style="padding-left: 1.5rem; color: #6b7280; font-size: 0.9rem; margin-top: 1rem;">
+            <li>Outbound training</li>
+            <li>Team building activities</li>
+            <li>Public speaking class</li>
+            <li>Social responsibility project</li>
+          </ul>
+        </div>
+
+        <!-- Program 5: Study Tour -->
+        <div class="card">
+          <span class="badge" style="background: #06b6d4;">Experience</span>
+          <h3 style="margin-top: 0.5rem;">✈️ Study Tour Internasional</h3>
+          <p>
+            Program kunjungan edukatif ke luar negeri (Singapura, Jepang, Korea, 
+            Eropa) untuk memperluas wawasan siswa tentang budaya, teknologi, 
+            dan sistem pendidikan global.
+          </p>
+          <ul style="padding-left: 1.5rem; color: #6b7280; font-size: 0.9rem; margin-top: 1rem;">
+            <li>Destinasi berubah tiap tahun</li>
+            <li>Kunjungan universitas top</li>
+            <li>Cultural immersion</li>
+            <li>Cicilan tersedia</li>
+          </ul>
+        </div>
+
+        <!-- Program 6: Mental Health Support -->
+        <div class="card">
+          <span class="badge" style="background: #84cc16;">Wellbeing</span>
+          <h3 style="margin-top: 0.5rem;">🧠 Mental Health Support</h3>
+          <p>
+            Layanan konseling dan dukungan kesehatan mental oleh psikolog 
+            profesional. Tersedia untuk siswa yang mengalami stress akademik, 
+            masalah pribadi, atau butuh bimbingan karir.
+          </p>
+          <ul style="padding-left: 1.5rem; color: #6b7280; font-size: 0.9rem; margin-top: 1rem;">
+            <li>Konseling individual</li>
+            <li>Group therapy session</li>
+            <li>Workshop stress management</li>
+            <li>Career guidance</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- JADWAL KEGIATAN SEKOLAH -->
+  <section class="section" style="background: white;">
+    <div class="container">
+      <h2>📅 Jadwal Kegiatan Tahunan</h2>
+      
+      <!-- Tabel jadwal -->
+      <div style="overflow-x: auto; margin-top: 2rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Bulan</th>
+              <th>Kegiatan</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Juli</strong></td>
+              <td>Masa Pengenalan Lingkungan Sekolah (MPLS)</td>
+              <td>Untuk siswa baru kelas X</td>
+            </tr>
+            <tr>
+              <td><strong>Agustus</strong></td>
+              <td>Perayaan HUT RI & Lomba 17 Agustus</td>
+              <td>Seluruh siswa</td>
+            </tr>
+            <tr>
+              <td><strong>September</strong></td>
+              <td>Study Tour Internasional</td>
+              <td>Siswa kelas XI terpilih</td>
+            </tr>
+            <tr>
+              <td><strong>Oktober</strong></td>
+              <td>Bulan Bahasa & Seni</td>
+              <td>Festival seni, lomba puisi, teater</td>
+            </tr>
+            <tr>
+              <td><strong>November</strong></td>
+              <td>Ujian Tengah Semester Gasal</td>
+              <td>Kelas X, XI, XII</td>
+            </tr>
+            <tr>
+              <td><strong>Desember</strong></td>
+              <td>Ujian Akhir Semester & Libur</td>
+              <td>Seluruh siswa</td>
+            </tr>
+            <tr>
+              <td><strong>Januari</strong></td>
+              <td>Leadership Camp</td>
+              <td>Kelas X & XI</td>
+            </tr>
+            <tr>
+              <td><strong>Februari</strong></td>
+              <td>Pekan Olahraga & Seni (PORSENI)</td>
+              <td>Kompetisi antar kelas</td>
+            </tr>
+            <tr>
+              <td><strong>Maret</strong></td>
+              <td>Ujian Sekolah & Ujian Praktik</td>
+              <td>Kelas XII</td>
+            </tr>
+            <tr>
+              <td><strong>April</strong></td>
+              <td>UTBK & Persiapan Universitas</td>
+              <td>Kelas XII</td>
+            </tr>
+            <tr>
+              <td><strong>Mei</strong></td>
+              <td>Ujian Tengah Semester Genap</td>
+              <td>Kelas X & XI</td>
+            </tr>
+            <tr>
+              <td><strong>Juni</strong></td>
+              <td>Ujian Akhir, Wisuda, & Libur Kenaikan Kelas</td>
+              <td>Seluruh siswa</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Tentang MA Nusantara</h3>
+          <p style="color: #d1d5db; line-height: 1.6;">
+            Madrasah Aliyah unggulan yang mengintegrasikan nilai-nilai Islam dengan 
+            pendidikan modern berbasis teknologi. Membentuk generasi berakhlakul karimah, 
+            cerdas, berprestasi, dan siap menghadapi tantangan era digital global.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Link Cepat</h3>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tentang.html">Tentang Kami</a></li>
+            <li><a href="program.html">Program Sekolah</a></li>
+            <li><a href="galeri.html">Galeri Foto</a></li>
+            <li><a href="kontak.html">Hubungi Kami</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Hubungi Kami</h3>
+          <ul style="color: #d1d5db;">
+            <li>📍 Jl. Pendidikan No. 123, Jakarta</li>
+            <li>📞 (021) 1234-5678</li>
+            <li>📧 info@smanusantara.sch.id</li>
+            <li>🕐 Senin - Jumat: 07.00 - 16.00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 MA Nusantara. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    console.log('Halaman Program - MA Nusantara loaded');
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<!-- 
+  HALAMAN TUTORIAL (tutorial.html)
+  Berisi panduan lengkap membuat website sekolah dari awal
+  Cocok untuk pembelajaran HTML, CSS, dan struktur website
+-->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tutorial lengkap membuat website sekolah dengan HTML dan CSS">
+  <title>Tutorial - MA Nusantara</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <!-- Style khusus untuk tampilan code -->
+  <style>
+    .tutorial-section {
+      margin-bottom: 3rem;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .tutorial-section h3 {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid var(--accent-color);
+    }
+    
+    .tutorial-section h4 {
+      color: var(--secondary-color);
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .code-block {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1.5rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 1rem 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      position: relative;
+    }
+    
+    .code-block code {
+      display: block;
+      white-space: pre;
+    }
+    
+    .code-label {
+      background: var(--accent-color);
+      color: white;
+      padding: 0.25rem 1rem;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    
+    .step-number {
+      background: var(--primary-color);
+      color: white;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 0.75rem;
+    }
+    
+    .tip-box {
+      background: #dbeafe;
+      border-left: 4px solid var(--secondary-color);
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 5px;
+    }
+    
+    .tip-box strong {
+      color: var(--primary-color);
+    }
+    
+    .file-structure {
+      background: #f1f5f9;
+      padding: 1rem;
+      border-radius: 5px;
+      font-family: monospace;
+      margin: 1rem 0;
+    }
+    
+    /* Style untuk visualisasi folder dan file */
+    .folder-visual {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      margin: 2rem 0;
+    }
+    
+    .folder-title {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 3px solid var(--accent-color);
+    }
+    
+    .file-item, .folder-item {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      margin: 0.5rem 0;
+      background: #f8fafc;
+      border-radius: 8px;
+      border-left: 4px solid #cbd5e1;
+      transition: all 0.3s ease;
+    }
+    
+    .file-item:hover, .folder-item:hover {
+      border-left-color: var(--primary-color);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transform: translateX(5px);
+    }
+    
+    .folder-item {
+      border-left-color: var(--accent-color);
+      background: #ecfdf5;
+    }
+    
+    .file-icon, .folder-icon {
+      font-size: 2.5rem;
+      margin-right: 1rem;
+      min-width: 50px;
+      text-align: center;
+    }
+    
+    .file-info {
+      flex: 1;
+    }
+    
+    .file-name {
+      font-weight: bold;
+      color: var(--text-dark);
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .file-desc {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    
+    .file-meta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+    
+    .meta-tag {
+      background: #dbeafe;
+      color: var(--primary-color);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    
+    .folder-children {
+      margin-left: 3rem;
+      margin-top: 0.5rem;
+      border-left: 3px solid #e5e7eb;
+      padding-left: 1rem;
+    }
+    
+    .highlight-green { color: #10b981; }
+    .highlight-blue { color: #3b82f6; }
+    .highlight-purple { color: #8b5cf6; }
+    .highlight-yellow { color: #f59e0b; }
+    .highlight-red { color: #ef4444; }
+  </style>
+</head>
+<body>
+  
+  <!-- HEADER & NAVIGATION -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo" style="display: flex; align-items: center; gap: 1rem;">
+          <div style="width: 50px; height: 50px; background: white; border-radius: 8px; 
+                      display: flex; align-items: center; justify-content: center; font-size: 1.5rem; 
+                      box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            🎓
+          </div>
+          <div>
+            <h1 style="margin: 0;">MA Nusantara</h1>
+            <p style="margin: 0;">Madrasah Aliyah Unggulan</p>
+          </div>
+        </div>
+        
+        <nav class="main-nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tentang.html">Tentang</a></li>
+            <li><a href="program.html">Program</a></li>
+            <li><a href="galeri.html">Galeri</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+            <li><a href="tutorial.html" class="active">Tutorial</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <div class="container">
+      <h2>📚 Tutorial Membuat Website Sekolah</h2>
+      <p>Panduan lengkap step-by-step untuk membuat website sekolah profesional</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="container" style="padding: 3rem 20px;">
+    
+    <!-- PENDAHULUAN -->
+    <div class="tutorial-section">
+      <h3>🎯 Pendahuluan</h3>
+      <p>Website ini dibuat menggunakan <strong>HTML5</strong> dan <strong>CSS3</strong> murni tanpa framework. 
+         Tutorial ini cocok untuk pemula yang ingin belajar membuat website dari nol.</p>
+      
+      <div class="tip-box">
+        <strong>💡 Yang Akan Dipelajari:</strong>
+        <ul style="margin-top: 0.5rem;">
+          <li>Struktur HTML semantic</li>
+          <li>Styling dengan CSS modern</li>
+          <li>Layout responsive dengan Flexbox</li>
+          <li>Form validation</li>
+          <li>Navigasi antar halaman</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- STRUKTUR FOLDER -->
+    <div class="tutorial-section">
+      <h3><span class="step-number">1</span> Struktur Folder Project</h3>
+      <p>Pertama, buat struktur folder yang rapi untuk mengorganisir file-file website. Struktur yang baik akan memudahkan pengembangan dan pemeliharaan website di masa depan.</p>
+      
+      <!-- Visualisasi Folder dan File -->
+      <div class="folder-visual">
+        <div class="folder-title">📁 web-sekolah-template/ (Folder Utama Project)</div>
+        
+        <!-- File HTML - Index -->
+        <div class="file-item">
+          <div class="file-icon">📄</div>
+          <div class="file-info">
+            <div class="file-name">index.html</div>
+            <div class="file-desc">Halaman Beranda - Halaman utama website yang pertama kali dilihat pengunjung</div>
+            <div class="file-meta">
+              <span class="meta-tag">Hero Section</span>
+              <span class="meta-tag">Sambutan</span>
+              <span class="meta-tag">Keunggulan</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- File HTML - Tentang -->
+        <div class="file-item">
+          <div class="file-icon">📄</div>
+          <div class="file-info">
+            <div class="file-name">tentang.html</div>
+            <div class="file-desc">Halaman Tentang Kami - Informasi lengkap tentang profil sekolah</div>
+            <div class="file-meta">
+              <span class="meta-tag">Profil</span>
+              <span class="meta-tag">Sejarah</span>
+              <span class="meta-tag">Visi & Misi</span>
+              <span class="meta-tag">Fasilitas</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- File HTML - Program -->
+        <div class="file-item">
+          <div class="file-icon">📄</div>
+          <div class="file-info">
+            <div class="file-name">program.html</div>
+            <div class="file-desc">Halaman Program Akademik - Detail program pendidikan yang ditawarkan</div>
+            <div class="file-meta">
+              <span class="meta-tag">IPA</span>
+              <span class="meta-tag">IPS</span>
+              <span class="meta-tag">Keagamaan</span>
+              <span class="meta-tag">Ekstrakurikuler</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- File HTML - Galeri -->
+        <div class="file-item">
+          <div class="file-icon">📄</div>
+          <div class="file-info">
+            <div class="file-name">galeri.html</div>
+            <div class="file-desc">Halaman Galeri Foto & Video - Dokumentasi kegiatan sekolah</div>
+            <div class="file-meta">
+              <span class="meta-tag">Foto Kegiatan</span>
+              <span class="meta-tag">Ekstrakurikuler</span>
+              <span class="meta-tag">Prestasi</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- File HTML - Kontak -->
+        <div class="file-item">
+          <div class="file-icon">📄</div>
+          <div class="file-info">
+            <div class="file-name">kontak.html</div>
+            <div class="file-desc">Halaman Kontak & Pendaftaran - Informasi cara menghubungi sekolah</div>
+            <div class="file-meta">
+              <span class="meta-tag">Form Kontak</span>
+              <span class="meta-tag">Alamat</span>
+              <span class="meta-tag">Peta Lokasi</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- File HTML - Tutorial -->
+        <div class="file-item">
+          <div class="file-icon">📄</div>
+          <div class="file-info">
+            <div class="file-name">tutorial.html</div>
+            <div class="file-desc">Halaman Tutorial (Halaman ini) - Panduan lengkap membuat website sekolah</div>
+            <div class="file-meta">
+              <span class="meta-tag">Pembelajaran</span>
+              <span class="meta-tag">HTML & CSS</span>
+              <span class="meta-tag">Step by Step</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Folder CSS -->
+        <div class="folder-item">
+          <div class="folder-icon">📁</div>
+          <div class="file-info">
+            <div class="file-name">css/</div>
+            <div class="file-desc">Folder untuk file CSS (Styling & Tampilan Website)</div>
+          </div>
+        </div>
+        
+        <div class="folder-children">
+          <div class="file-item">
+            <div class="file-icon">🎨</div>
+            <div class="file-info">
+              <div class="file-name">styles.css</div>
+              <div class="file-desc">File CSS utama untuk seluruh website</div>
+              <div class="file-meta">
+                <span class="meta-tag">~15-20 KB</span>
+                <span class="meta-tag">Reset CSS</span>
+                <span class="meta-tag">Variables</span>
+                <span class="meta-tag">Header</span>
+                <span class="meta-tag">Footer</span>
+                <span class="meta-tag">Responsive</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Folder Images -->
+        <div class="folder-item">
+          <div class="folder-icon">📁</div>
+          <div class="file-info">
+            <div class="file-name">images/</div>
+            <div class="file-desc">Folder untuk menyimpan semua file gambar (Logo, Foto, Icon)</div>
+          </div>
+        </div>
+        
+        <div class="folder-children">
+          <div class="file-item">
+            <div class="file-icon">🖼️</div>
+            <div class="file-info">
+              <div class="file-name">logo-sekolah.png</div>
+              <div class="file-desc">Logo sekolah dengan background transparan</div>
+              <div class="file-meta">
+                <span class="meta-tag">50x50px atau 100x100px</span>
+                <span class="meta-tag">PNG</span>
+                <span class="meta-tag">< 50 KB</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="file-item">
+            <div class="file-icon">🖼️</div>
+            <div class="file-info">
+              <div class="file-name">gedung-sekolah.jpg</div>
+              <div class="file-desc">Foto gedung sekolah untuk hero section</div>
+              <div class="file-meta">
+                <span class="meta-tag">1920x1080px</span>
+                <span class="meta-tag">JPG</span>
+                <span class="meta-tag">< 500 KB</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="file-item">
+            <div class="file-icon">🖼️</div>
+            <div class="file-info">
+              <div class="file-name">kepala-sekolah.jpg</div>
+              <div class="file-desc">Foto kepala sekolah untuk halaman sambutan</div>
+              <div class="file-meta">
+                <span class="meta-tag">400x400px</span>
+                <span class="meta-tag">JPG</span>
+                <span class="meta-tag">< 200 KB</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="file-item">
+            <div class="file-icon">🖼️</div>
+            <div class="file-info">
+              <div class="file-name">foto-kegiatan-1.jpg</div>
+              <div class="file-desc">Dokumentasi kegiatan pembelajaran di kelas</div>
+              <div class="file-meta">
+                <span class="meta-tag">800x600px</span>
+                <span class="meta-tag">JPG</span>
+                <span class="meta-tag">< 300 KB</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="file-item">
+            <div class="file-icon">🖼️</div>
+            <div class="file-info">
+              <div class="file-name">foto-kegiatan-2.jpg</div>
+              <div class="file-desc">Dokumentasi kegiatan ekstrakurikuler</div>
+              <div class="file-meta">
+                <span class="meta-tag">800x600px</span>
+                <span class="meta-tag">JPG</span>
+                <span class="meta-tag">< 300 KB</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="file-item" style="border-left-color: #fbbf24; background: #fef3c7;">
+            <div class="file-icon">💡</div>
+            <div class="file-info">
+              <div class="file-name">Tips Gambar:</div>
+              <div class="file-desc">Gunakan TinyPNG.com atau Squoosh.app untuk kompres gambar agar loading website lebih cepat</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Folder JS -->
+        <div class="folder-item">
+          <div class="folder-icon">📁</div>
+          <div class="file-info">
+            <div class="file-name">js/</div>
+            <div class="file-desc">Folder untuk file JavaScript (Opsional - untuk interaktivitas)</div>
+          </div>
+        </div>
+        
+        <div class="folder-children">
+          <div class="file-item">
+            <div class="file-icon">⚙️</div>
+            <div class="file-info">
+              <div class="file-name">script.js</div>
+              <div class="file-desc">File JavaScript untuk fitur interaktif (bisa dikosongkan dulu untuk pemula)</div>
+              <div class="file-meta">
+                <span class="meta-tag">~5-10 KB</span>
+                <span class="meta-tag">Menu Mobile</span>
+                <span class="meta-tag">Slider</span>
+                <span class="meta-tag">Form Validation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tip-box">
+        <strong>💡 Tips Organisasi Folder:</strong>
+        <ul style="margin-top: 0.5rem;">
+          <li><strong>Konsisten dengan penamaan:</strong> Gunakan huruf kecil dan tanda hubung (kebab-case)</li>
+          <li><strong>File HTML di root:</strong> Semua halaman .html di folder utama agar mudah diakses</li>
+          <li><strong>Pisahkan asset:</strong> CSS di folder css/, gambar di images/, JS di js/</li>
+          <li><strong>Nama file deskriptif:</strong> Gunakan nama yang jelas seperti "foto-kegiatan-belajar.jpg" bukan "img001.jpg"</li>
+          <li><strong>Backup rutin:</strong> Simpan backup di cloud (Google Drive, GitHub) secara berkala</li>
+        </ul>
+      </div>
+
+      <h4 style="margin-top: 2rem;">📋 Checklist Persiapan:</h4>
+      <div style="background: #f0fdf4; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #10b981;">
+        <p style="margin-bottom: 1rem; font-weight: 600; color: #065f46;">Sebelum mulai coding, siapkan hal berikut:</p>
+        <ul style="list-style: none; padding: 0;">
+          <li style="padding: 0.5rem 0;">☐ <strong>Text Editor:</strong> VS Code, Sublime Text, atau Notepad++</li>
+          <li style="padding: 0.5rem 0;">☐ <strong>Web Browser:</strong> Chrome, Firefox, atau Edge untuk testing</li>
+          <li style="padding: 0.5rem 0;">☐ <strong>Folder Project:</strong> Buat folder "web-sekolah-template" di Desktop</li>
+          <li style="padding: 0.5rem 0;">☐ <strong>Konten:</strong> Siapkan teks, logo, dan foto yang akan digunakan</li>
+          <li style="padding: 0.5rem 0;">☐ <strong>Koneksi Internet:</strong> Untuk referensi dan troubleshooting</li>
+        </ul>
+      </div>
+
+      <h4 style="margin-top: 2rem;">🎯 Urutan Pembuatan File:</h4>
+      <ol style="line-height: 2; padding-left: 1.5rem;">
+        <li><strong>Buat folder utama:</strong> "web-sekolah-template"</li>
+        <li><strong>Buat sub-folder:</strong> css/, images/, js/</li>
+        <li><strong>Buat file CSS:</strong> css/styles.css (mulai dengan ini)</li>
+        <li><strong>Buat halaman utama:</strong> index.html (template header & footer)</li>
+        <li><strong>Copy template:</strong> Duplikasi index.html untuk halaman lain</li>
+        <li><strong>Sesuaikan konten:</strong> Edit isi setiap halaman sesuai kebutuhan</li>
+        <li><strong>Tambahkan gambar:</strong> Upload foto ke folder images/</li>
+        <li><strong>Testing:</strong> Buka di browser, cek semua link dan tampilan</li>
+      </ol>
+    </div>
+
+    <!-- STRUKTUR HTML DASAR -->
+    <div class="tutorial-section">
+      <h3><span class="step-number">2</span> Struktur HTML Dasar</h3>
+      <p>Setiap halaman HTML memiliki struktur dasar yang sama:</p>
+      
+      <div class="code-label">📄 Struktur Dasar HTML5</div>
+      <div class="code-block">
+<code>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta name="description" content="Deskripsi website untuk SEO"&gt;
+  &lt;title&gt;Judul Halaman - MA Nusantara&lt;/title&gt;
+  &lt;link rel="stylesheet" href="css/styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  
+  &lt;!-- Konten website di sini --&gt;
+  
+&lt;/body&gt;
+&lt;/html&gt;</code>
+      </div>
+      
+      <h4>Penjelasan:</h4>
+      <ul>
+        <li><code>&lt;!DOCTYPE html&gt;</code> - Deklarasi dokumen HTML5</li>
+        <li><code>lang="id"</code> - Bahasa Indonesia untuk SEO</li>
+        <li><code>charset="UTF-8"</code> - Encoding untuk karakter Indonesia</li>
+        <li><code>viewport</code> - Penting untuk responsive design</li>
+        <li><code>meta description</code> - Untuk SEO Google</li>
+      </ul>
+    </div>
+
+    <!-- MEMBUAT HEADER & NAVIGASI -->
+    <div class="tutorial-section">
+      <h3><span class="step-number">3</span> Membuat Header & Navigasi</h3>
+      <p>Header berisi logo dan menu navigasi yang akan muncul di semua halaman:</p>
+      
+      <div class="code-label">📄 HTML - Header & Navigation</div>
+      <div class="code-block">
+<code>&lt;header class="site-header"&gt;
+  &lt;div class="container"&gt;
+    &lt;div class="header-content"&gt;
+      
+      &lt;!-- Logo dan Nama Sekolah --&gt;
+      &lt;div class="logo"&gt;
+        &lt;img src="images/logo.png" alt="Logo MA Nusantara"&gt;
+        &lt;div&gt;
+          &lt;h1&gt;MA Nusantara&lt;/h1&gt;
+          &lt;p&gt;Madrasah Aliyah Unggulan&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      
+      &lt;!-- Menu Navigasi --&gt;
+      &lt;nav class="main-nav"&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href="index.html" class="active"&gt;Beranda&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="tentang.html"&gt;Tentang&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="program.html"&gt;Program&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="galeri.html"&gt;Galeri&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="kontak.html"&gt;Kontak&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="tutorial.html"&gt;Tutorial&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+      
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code>
+      </div>
+      
+      <div class="code-label">🎨 CSS - Styling Header</div>
+      <div class="code-block">
+<code>/* Header dengan background gradient dan sticky */
+.site-header {
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  color: white;
+  padding: 1rem 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: sticky;    /* Header tetap di atas saat scroll */
+  top: 0;
+  z-index: 1000;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Styling navigasi horizontal */
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.main-nav a {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  background: rgba(255, 255, 255, 0.2);
+}</code>
+      </div>
+    </div>
+
+    <!-- MEMBUAT HERO SECTION -->
+    <div class="tutorial-section">
+      <h3><span class="step-number">4</span> Membuat Hero Section (Halaman Beranda)</h3>
+      <p>Hero section adalah bagian pertama yang dilihat pengunjung, harus menarik perhatian:</p>
+      
+      <div class="code-label">📄 HTML - Hero Section</div>
+      <div class="code-block">
+<code>&lt;section class="hero"&gt;
+  &lt;div class="container"&gt;
+    &lt;h2&gt;Selamat Datang di MA Nusantara&lt;/h2&gt;
+    &lt;p&gt;Membentuk Generasi Cerdas, Berkarakter, dan Berprestasi&lt;/p&gt;
+    
+    &lt;!-- Call-to-action buttons --&gt;
+    &lt;div&gt;
+      &lt;a href="kontak.html" class="btn"&gt;Daftar Sekarang&lt;/a&gt;
+      &lt;a href="tentang.html" class="btn btn-outline"&gt;Pelajari Lebih Lanjut&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code>
+      </div>
+      
+      <div class="code-label">🎨 CSS - Styling Hero</div>
+      <div class="code-block">
+<code>.hero {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+/* Button styling */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  background: var(--accent-color);
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+  margin: 0.5rem;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid white;
+}</code>
+      </div>
+    </div>
+
+    <!-- MEMBUAT CARD LAYOUT -->
+    <div class="tutorial-section">
+      <h3><span class="step-number">5</span> Membuat Card Layout dengan Flexbox</h3>
+      <p>Card digunakan untuk menampilkan informasi dalam kotak-kotak yang rapi:</p>
+      
+      <div class="code-label">📄 HTML - Card Grid</div>
+      <div class="code-block">
+<code>&lt;section class="features"&gt;
+  &lt;div class="container"&gt;
+    &lt;h3&gt;Keunggulan Kami&lt;/h3&gt;
+    
+    &lt;div class="card-grid"&gt;
+      
+      &lt;!-- Card 1 --&gt;
+      &lt;div class="card"&gt;
+        &lt;div class="card-icon"&gt;🎓&lt;/div&gt;
+        &lt;h4&gt;Kurikulum Unggul&lt;/h4&gt;
+        &lt;p&gt;Kombinasi kurikulum nasional dan internasional&lt;/p&gt;
+      &lt;/div&gt;
+      
+      &lt;!-- Card 2 --&gt;
+      &lt;div class="card"&gt;
+        &lt;div class="card-icon"&gt;👨‍🏫&lt;/div&gt;
+        &lt;h4&gt;Guru Berkualitas&lt;/h4&gt;
+        &lt;p&gt;Tenaga pengajar profesional dan berpengalaman&lt;/p&gt;
+      &lt;/div&gt;
+      
+      &lt;!-- Card 3 --&gt;
+      &lt;div class="card"&gt;
+        &lt;div class="card-icon"&gt;🏆&lt;/div&gt;
+        &lt;h4&gt;Prestasi Gemilang&lt;/h4&gt;
+        &lt;p&gt;Juara berbagai kompetisi tingkat nasional&lt;/p&gt;
+      &lt;/div&gt;
+      
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code>
+      </div>
+      
+      <div class="code-label">🎨 CSS - Card Responsive dengan Flexbox</div>
+      <div class="code-block">
+<code>/* Grid responsive dengan Flexbox */
+.card-grid {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;      /* Card turun ke baris baru di mobile */
+  margin-top: 2rem;
+}
+
+/* Card styling */
+.card {
+  flex: 1 1 300px;      /* Grow, shrink, basis 300px */
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.card-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+/* Responsive: 1 kolom di mobile */
+@media (max-width: 768px) {
+  .card {
+    flex: 1 1 100%;
+  }
+}</code>
+      </div>
+    </div>
+
+    <!-- MEMBUAT FORM -->
+    <div class="tutorial-section">
+      <h3><span class="step-number">6</span> Membuat Form Kontak</h3>
+      <p>Form untuk menerima input dari pengunjung (pendaftaran, kontak, dll):</p>
+      
+      <div class="code-label">📄 HTML - Form Lengkap</div>
+      <div class="code-block">
+<code>&lt;form class="contact-form"&gt;
+  
+  &lt;!-- Input Nama --&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label for="nama"&gt;Nama Lengkap *&lt;/label&gt;
+    &lt;input type="text" id="nama" name="nama" required 
+           placeholder="Masukkan nama lengkap"&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Input Email --&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label for="email"&gt;Email *&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" required
+           placeholder="nama@email.com"&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Input Telepon --&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label for="telepon"&gt;Telepon&lt;/label&gt;
+    &lt;input type="tel" id="telepon" name="telepon"
+           placeholder="081234567890"&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Select/Dropdown --&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label for="jurusan"&gt;Jurusan yang Diminati *&lt;/label&gt;
+    &lt;select id="jurusan" name="jurusan" required&gt;
+      &lt;option value=""&gt;-- Pilih Jurusan --&lt;/option&gt;
+      &lt;option value="ipa"&gt;IPA&lt;/option&gt;
+      &lt;option value="ips"&gt;IPS&lt;/option&gt;
+      &lt;option value="agama"&gt;Keagamaan&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Textarea untuk Pesan --&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label for="pesan"&gt;Pesan&lt;/label&gt;
+    &lt;textarea id="pesan" name="pesan" rows="5"
+              placeholder="Tulis pesan Anda..."&gt;&lt;/textarea&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Submit Button --&gt;
+  &lt;button type="submit" class="btn"&gt;Kirim Pesan&lt;/button&gt;
+  
+&lt;/form&gt;</code>
+      </div>
+      
+      <div class="code-label">🎨 CSS - Form Styling</div>
+      <div class="code-block">
+<code>.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+/* Validasi input required */
+.form-group input:invalid:focus,
+.form-group select:invalid:focus {
+  border-color: #ef4444;
+}</code>
+      </div>
+    </div>
+
+    <!-- MEMBUAT GALERI FOTO -->
+    <div class="tutorial-section">
+      <h3><span class="step-number">7</span> Membuat Galeri Foto Responsive</h3>
+      <p>Galeri foto menggunakan CSS Grid untuk layout yang rapi:</p>
+      
+      <div class="code-label">📄 HTML - Gallery Grid</div>
+      <div class="code-block">
+<code>&lt;section class="gallery"&gt;
+  &lt;div class="container"&gt;
+    &lt;h3&gt;Galeri Foto&lt;/h3&gt;
+    
+    &lt;div class="gallery-grid"&gt;
+      
+      &lt;div class="gallery-item"&gt;
+        &lt;img src="images/foto1.jpg" alt="Kegiatan Belajar"&gt;
+        &lt;div class="gallery-caption"&gt;Kegiatan Belajar Mengajar&lt;/div&gt;
+      &lt;/div&gt;
+      
+      &lt;div class="gallery-item"&gt;
+        &lt;img src="images/foto2.jpg" alt="Ekstrakurikuler"&gt;
+        &lt;div class="gallery-caption"&gt;Ekstrakurikuler&lt;/div&gt;
+      &lt;/div&gt;
+      
+      &lt;div class="gallery-item"&gt;
+        &lt;img src="images/foto3.jpg" alt="Prestasi"&gt;
+        &lt;div class="gallery-caption"&gt;Prestasi Siswa&lt;/div&gt;
+      &lt;/div&gt;
+      
+      &lt;!-- Tambahkan lebih banyak foto --&gt;
+      
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code>
+      </div>
+      
+      <div class="code-label">🎨 CSS - Gallery dengan CSS Grid</div>
+      <div class="code-block">
+<code>.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;      /* Crop gambar agar pas */
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);  /* Zoom saat hover */
+}
+
+/* Caption muncul saat hover */
+.gallery-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  padding: 1rem;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .gallery-caption {
+  transform: translateY(0);
+}</code>
+      </div>
+    </div>
+
+    <!-- MEMBUAT FOOTER -->
+    <div class="tutorial-section">
+      <h3><span class="step-number">8</span> Membuat Footer</h3>
+      <p>Footer berisi informasi kontak, media sosial, dan copyright:</p>
+      
+      <div class="code-label">📄 HTML - Footer</div>
+      <div class="code-block">
+<code>&lt;footer class="site-footer"&gt;
+  &lt;div class="container"&gt;
+    &lt;div class="footer-content"&gt;
+      
+      &lt;!-- Kolom 1: Tentang --&gt;
+      &lt;div class="footer-column"&gt;
+        &lt;h4&gt;MA Nusantara&lt;/h4&gt;
+        &lt;p&gt;Madrasah Aliyah unggulan yang membentuk generasi 
+           cerdas, berkarakter, dan berprestasi.&lt;/p&gt;
+      &lt;/div&gt;
+      
+      &lt;!-- Kolom 2: Link Cepat --&gt;
+      &lt;div class="footer-column"&gt;
+        &lt;h4&gt;Link Cepat&lt;/h4&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href="tentang.html"&gt;Tentang Kami&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="program.html"&gt;Program&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="kontak.html"&gt;Kontak&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+      
+      &lt;!-- Kolom 3: Kontak --&gt;
+      &lt;div class="footer-column"&gt;
+        &lt;h4&gt;Kontak Kami&lt;/h4&gt;
+        &lt;p&gt;📍 Jl. Pendidikan No. 123, Jakarta&lt;/p&gt;
+        &lt;p&gt;📞 (021) 1234-5678&lt;/p&gt;
+        &lt;p&gt;📧 info@manusantara.sch.id&lt;/p&gt;
+      &lt;/div&gt;
+      
+    &lt;/div&gt;
+    
+    &lt;div class="footer-bottom"&gt;
+      &lt;p&gt;&amp;copy; 2024 MA Nusantara. All rights reserved.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;</code>
+      </div>
+      
+      <div class="code-label">🎨 CSS - Footer Styling</div>
+      <div class="code-block">
+<code>.site-footer {
+  background: var(--text-dark);
+  color: white;
+  padding: 3rem 0 1rem;
+  margin-top: 4rem;
+}
+
+.footer-content {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.footer-column {
+  flex: 1 1 250px;
+}
+
+.footer-column h4 {
+  margin-bottom: 1rem;
+  color: var(--accent-color);
+}
+
+.footer-column ul {
+  list-style: none;
+}
+
+.footer-column a {
+  color: #d1d5db;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: #9ca3af;
+}</code>
+      </div>
+    </div>
+
+    <!-- CSS VARIABLES & RESPONSIVE -->
+    <div class="tutorial-section">
+      <h3><span class="step-number">9</span> CSS Variables & Responsive Design</h3>
+      <p>Gunakan CSS Variables untuk memudahkan perubahan tema dan media queries untuk responsive:</p>
+      
+      <div class="code-label">🎨 CSS - Variables & Reset</div>
+      <div class="code-block">
+<code>/* Reset default browser styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* CSS Variables untuk tema warna */
+:root {
+  --primary-color: #1e40af;      /* Biru utama */
+  --secondary-color: #3b82f6;    /* Biru terang */
+  --accent-color: #10b981;       /* Hijau aksen */
+  --text-dark: #1f2937;          /* Teks gelap */
+  --text-light: #6b7280;         /* Teks abu-abu */
+  --background: #f9fafb;         /* Background */
+  --white: #ffffff;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --max-width: 1200px;           /* Lebar max konten */
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: var(--background);
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}</code>
+      </div>
+      
+      <div class="code-label">🎨 CSS - Media Queries Responsive</div>
+      <div class="code-block">
+<code>/* Tablet (768px ke bawah) */
+@media (max-width: 768px) {
+  
+  /* Header responsive */
+  .header-content {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  /* Navigasi stack vertikal di mobile */
+  .main-nav ul {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+  
+  /* Hero text lebih kecil */
+  .hero h2 {
+    font-size: 1.75rem;
+  }
+  
+  /* Card 1 kolom */
+  .card-grid {
+    flex-direction: column;
+  }
+  
+  /* Footer stack vertikal */
+  .footer-content {
+    flex-direction: column;
+  }
+}
+
+/* Mobile kecil (480px ke bawah) */
+@media (max-width: 480px) {
+  .hero h2 {
+    font-size: 1.5rem;
+  }
+  
+  .btn {
+    display: block;
+    margin: 0.5rem 0;
+  }
+}</code>
+      </div>
+    </div>
+
+    <!-- TIPS & BEST PRACTICES -->
+    <div class="tutorial-section">
+      <h3>💡 Tips & Best Practices</h3>
+      
+      <h4>1. Semantic HTML</h4>
+      <p>Gunakan tag HTML yang sesuai dengan fungsinya:</p>
+      <ul>
+        <li><code>&lt;header&gt;</code> untuk bagian atas (logo, nav)</li>
+        <li><code>&lt;main&gt;</code> untuk konten utama</li>
+        <li><code>&lt;section&gt;</code> untuk bagian-bagian konten</li>
+        <li><code>&lt;article&gt;</code> untuk konten independen (berita, blog post)</li>
+        <li><code>&lt;footer&gt;</code> untuk bagian bawah</li>
+        <li><code>&lt;nav&gt;</code> untuk navigasi</li>
+      </ul>
+      
+      <h4>2. Naming Convention</h4>
+      <ul>
+        <li>Gunakan nama class yang deskriptif: <code>.hero</code>, <code>.card-grid</code>, <code>.contact-form</code></li>
+        <li>Konsisten dengan penamaan (kebab-case atau camelCase)</li>
+        <li>Hindari nama yang terlalu umum seperti <code>.box</code> atau <code>.item</code></li>
+      </ul>
+      
+      <h4>3. Optimasi Performa</h4>
+      <ul>
+        <li>Kompres gambar sebelum diupload (gunakan tools online seperti TinyPNG)</li>
+        <li>Gunakan format gambar modern (WebP untuk foto, SVG untuk icon)</li>
+        <li>Minify CSS sebelum production</li>
+        <li>Lazy loading untuk gambar banyak</li>
+      </ul>
+      
+      <h4>4. Aksesibilitas</h4>
+      <ul>
+        <li>Selalu sertakan atribut <code>alt</code> pada gambar</li>
+        <li>Gunakan <code>label</code> untuk setiap input form</li>
+        <li>Pastikan kontras warna teks cukup (minimal 4.5:1)</li>
+        <li>Website bisa diakses dengan keyboard (tab navigation)</li>
+      </ul>
+      
+      <h4>5. SEO Dasar</h4>
+      <ul>
+        <li>Setiap halaman harus punya <code>&lt;title&gt;</code> yang unique</li>
+        <li>Gunakan <code>meta description</code> yang menarik (150-160 karakter)</li>
+        <li>Struktur heading hierarki: H1 → H2 → H3 (jangan skip)</li>
+        <li>URL yang clean dan deskriptif</li>
+      </ul>
+      
+      <div class="tip-box">
+        <strong>🎯 Langkah Selanjutnya:</strong>
+        <ul style="margin-top: 0.5rem;">
+          <li>Belajar JavaScript untuk interaktivitas (menu mobile, slider, dll)</li>
+          <li>Implementasi form handler backend (PHP, Node.js)</li>
+          <li>Deploy ke hosting (GitHub Pages, Netlify, dll)</li>
+          <li>Tambahkan fitur search dan filter</li>
+          <li>Integrasi dengan database untuk konten dinamis</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DOWNLOAD SOURCE CODE -->
+    <div class="tutorial-section">
+      <h3>📦 Download & Deploy</h3>
+      
+      <h4>Cara Menggunakan Website Ini Sebagai Template:</h4>
+      <ol style="line-height: 2;">
+        <li><strong>Download:</strong> Copy semua file ke folder project Anda</li>
+        <li><strong>Customisasi:</strong> Ganti teks, warna, dan gambar sesuai kebutuhan</li>
+        <li><strong>Testing:</strong> Buka di browser (Chrome, Firefox) untuk testing</li>
+        <li><strong>Validasi:</strong> Cek di <a href="https://validator.w3.org/" target="_blank" style="color: var(--primary-color);">W3C Validator</a></li>
+        <li><strong>Deploy:</strong> Upload ke hosting atau GitHub Pages</li>
+      </ol>
+      
+      <h4>Deploy ke GitHub Pages (Gratis):</h4>
+      <div class="code-block">
+<code>1. Buat repository baru di GitHub
+2. Upload semua file website
+3. Settings → Pages → Source: main branch
+4. Website live di: username.github.io/repo-name</code>
+      </div>
+      
+      <div class="tip-box">
+        <strong>✅ Checklist Sebelum Launch:</strong>
+        <ul style="margin-top: 0.5rem;">
+          <li>✓ Semua link bekerja (tidak ada broken links)</li>
+          <li>✓ Gambar sudah dikompres dan dioptimasi</li>
+          <li>✓ Form validasi berfungsi dengan baik</li>
+          <li>✓ Responsive di berbagai ukuran layar</li>
+          <li>✓ Browser compatibility (Chrome, Firefox, Safari, Edge)</li>
+          <li>✓ Loading speed cepat (< 3 detik)</li>
+        </ul>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        
+        <div class="footer-column">
+          <h4>MA Nusantara</h4>
+          <p>Madrasah Aliyah unggulan yang membentuk generasi cerdas, berkarakter, dan berprestasi.</p>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Link Cepat</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tentang.html">Tentang</a></li>
+            <li><a href="program.html">Program</a></li>
+            <li><a href="galeri.html">Galeri</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Kontak Kami</h4>
+          <p>📍 Jl. Pendidikan No. 123, Jakarta Pusat</p>
+          <p>📞 (021) 1234-5678</p>
+          <p>📧 info@manusantara.sch.id</p>
+        </div>
+        
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2024 MA Nusantara. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

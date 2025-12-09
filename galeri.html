@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<!-- 
+  HALAMAN GALERI (galeri.html)
+  Halaman ini menampilkan:
+  - Galeri foto kegiatan sekolah
+  - Grid layout responsif untuk gambar
+  - Placeholder gambar dengan deskripsi
+  - Kategori foto (akademik, ekstrakurikuler, acara)
+-->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Galeri foto kegiatan dan fasilitas MA Nusantara">
+  
+  <title>Galeri - MA Nusantara</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <!-- Style tambahan untuk galeri -->
+  <style>
+    /* Style khusus untuk placeholder image dengan gradient warna */
+    .placeholder-img {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    /* Variasi warna untuk setiap kategori */
+    .placeholder-akademik {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    }
+    
+    .placeholder-ekskul {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+    
+    .placeholder-acara {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+    
+    .placeholder-fasilitas {
+      background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- HEADER & NAVIGATION -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <h1>🎓 MA Nusantara</h1>
+          <p>Madrasah Aliyah Unggulan</p>
+        </div>
+        <nav class="main-nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tentang.html">Tentang</a></li>
+            <li><a href="program.html">Program</a></li>
+            <li><a href="galeri.html" class="active">Galeri</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+            <li><a href="tutorial.html">Tutorial</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="hero" style="padding: 2rem 0;">
+    <div class="container">
+      <h2>Galeri Foto</h2>
+      <p>Dokumentasi Kegiatan & Fasilitas MA Nusantara</p>
+    </div>
+  </section>
+
+  <!-- INTRO SECTION -->
+  <section class="section">
+    <div class="container">
+      <p class="section-intro">
+        Lihat berbagai kegiatan, prestasi, dan momen berharga di MA Nusantara. 
+        Galeri ini menampilkan aktivitas akademik, ekstrakurikuler, acara spesial, 
+        dan fasilitas sekolah kami.
+      </p>
+    </div>
+  </section>
+
+  <!-- GALERI AKADEMIK -->
+  <section class="section" style="background: white;">
+    <div class="container">
+      <h2>📚 Kegiatan Akademik</h2>
+      
+      <!-- Gallery grid dengan 3-4 kolom otomatis -->
+      <div class="gallery-grid">
+        
+        <!-- Gallery Item 1 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-akademik">📖</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Kegiatan Belajar Mengajar</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Suasana pembelajaran interaktif di kelas
+            </p>
+          </div>
+        </div>
+
+        <!-- Gallery Item 2 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-akademik">🔬</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Praktikum Laboratorium</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Siswa melakukan eksperimen di lab kimia
+            </p>
+          </div>
+        </div>
+
+        <!-- Gallery Item 3 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-akademik">💻</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Lab Komputer</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Pembelajaran coding dan programming
+            </p>
+          </div>
+        </div>
+
+        <!-- Gallery Item 4 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-akademik">📊</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Presentasi Kelompok</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Siswa mempresentasikan proyek penelitian
+            </p>
+          </div>
+        </div>
+
+        <!-- Gallery Item 5 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-akademik">📝</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Ujian Nasional</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Suasana pelaksanaan ujian sekolah
+            </p>
+          </div>
+        </div>
+
+        <!-- Gallery Item 6 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-akademik">📚</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Perpustakaan Digital</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Siswa membaca di perpustakaan modern
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI EKSTRAKURIKULER -->
+  <section class="section">
+    <div class="container">
+      <h2>⚡ Kegiatan Ekstrakurikuler</h2>
+      
+      <div class="gallery-grid">
+        
+        <!-- Item 1 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-ekskul">⚽</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Ekstrakurikuler Sepak Bola</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Tim sepak bola berlatih di lapangan
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-ekskul">🎨</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Seni Rupa</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Karya seni siswa dalam pameran sekolah
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-ekskul">🎭</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Pentas Teater</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Pertunjukan drama oleh siswa teater
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-ekskul">🎸</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Band Sekolah</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Perform band di acara sekolah
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-ekskul">🤖</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Klub Robotika</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Tim robotika dalam kompetisi nasional
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-ekskul">💪</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Taekwondo</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Latihan taekwondo rutin siswa
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 7 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-ekskul">📸</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Fotografi</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Workshop fotografi untuk siswa
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 8 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-ekskul">🏀</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Basket</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Pertandingan basket antar sekolah
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI ACARA SPESIAL -->
+  <section class="section" style="background: white;">
+    <div class="container">
+      <h2>🎉 Acara & Event Spesial</h2>
+      
+      <div class="gallery-grid">
+        
+        <!-- Item 1 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-acara">🎓</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Wisuda Kelulusan</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Upacara wisuda siswa kelas XII
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-acara">🏆</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Penerimaan Penghargaan</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Siswa menerima trofi juara olimpiade
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-acara">🎊</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">HUT Sekolah ke-40</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Perayaan ulang tahun sekolah meriah
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-acara">🇮🇩</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Upacara 17 Agustus</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Peringatan HUT Kemerdekaan RI
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-acara">✈️</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Study Tour Jepang</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Siswa berkunjung ke Tokyo, Jepang
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-acara">🎪</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Festival Seni & Budaya</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Pentas seni tahunan sekolah
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 7 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-acara">🏕️</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Leadership Camp</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Kegiatan outbound di alam terbuka
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 8 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-acara">🤝</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Bakti Sosial</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Kegiatan sosial di masyarakat sekitar
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI FASILITAS -->
+  <section class="section">
+    <div class="container">
+      <h2>🏫 Fasilitas Sekolah</h2>
+      
+      <div class="gallery-grid">
+        
+        <!-- Item 1 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-fasilitas">🏢</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Gedung Sekolah</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Gedung modern berlantai 5
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-fasilitas">🖥️</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Ruang Kelas Smart</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Kelas ber-AC dengan smart board
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-fasilitas">📚</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Perpustakaan</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Koleksi 15.000+ buku & e-library
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-fasilitas">🏃</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Lapangan Olahraga</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Lapangan multifungsi dengan rumput sintetis
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-fasilitas">🎭</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Aula Serbaguna</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Kapasitas 800 orang untuk berbagai acara
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="gallery-item">
+          <div class="placeholder-img placeholder-fasilitas">🍽️</div>
+          <div class="gallery-overlay">
+            <h4 style="margin: 0;">Kantin Sekolah</h4>
+            <p style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">
+              Menu sehat dan harga terjangkau
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO TAMBAHAN -->
+  <section class="section" style="background: white;">
+    <div class="container">
+      <div class="card" style="max-width: 800px; margin: 0 auto; text-align: center;">
+        <h3>📷 Ingin Melihat Lebih Banyak?</h3>
+        <p style="margin: 1rem 0;">
+          Kunjungi media sosial kami untuk update foto dan video terbaru dari 
+          kegiatan sekolah. Atau hubungi kami untuk jadwal kunjungan langsung 
+          ke sekolah.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="#" class="btn">Instagram</a>
+          <a href="#" class="btn btn-outline" style="color: #1e40af; border-color: #1e40af;">Facebook</a>
+          <a href="kontak.html" class="btn btn-outline" style="color: #1e40af; border-color: #1e40af;">Jadwalkan Kunjungan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Tentang MA Nusantara</h3>
+          <p style="color: #d1d5db; line-height: 1.6;">
+            Madrasah Aliyah unggulan yang mengintegrasikan nilai-nilai Islam dengan 
+            pendidikan modern berbasis teknologi. Membentuk generasi berakhlakul karimah, 
+            cerdas, berprestasi, dan siap menghadapi tantangan era digital global.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Link Cepat</h3>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tentang.html">Tentang Kami</a></li>
+            <li><a href="program.html">Program Sekolah</a></li>
+            <li><a href="galeri.html">Galeri Foto</a></li>
+            <li><a href="kontak.html">Hubungi Kami</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Hubungi Kami</h3>
+          <ul style="color: #d1d5db;">
+            <li>📍 Jl. Pendidikan No. 123, Jakarta</li>
+            <li>📞 (021) 1234-5678</li>
+            <li>📧 info@smanusantara.sch.id</li>
+            <li>🕐 Senin - Jumat: 07.00 - 16.00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 MA Nusantara. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    console.log('Halaman Galeri - MA Nusantara loaded');
+    
+    // Script untuk menambahkan efek hover counter
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    console.log(`Total ${galleryItems.length} foto dalam galeri`);
+  </script>
+
+</body>
+</html>
